@@ -155,6 +155,14 @@ def main():
                 raise RuntimeError(f"Concurrent modification of {path}")
             write(path, target)
             done.append(path)
+            if path == BINARY and target is not None:
+                # Check the host loader and shared libraries before restarting the service.
+                try:
+                    subprocess.run([path, "--version"], check=True, stdout=subprocess.DEVNULL, timeout=5)
+                except (OSError, subprocess.SubprocessError) as err:
+                    raise SystemExit(
+                        f"Cannot run {path}. Check runtime libraries or build from source. {err}"
+                    ) from err
     except BaseException:
         for path in reversed(done):
             write(path, plan[path][0])

@@ -98,7 +98,7 @@ Some applications need a full restart after a change. For an isolated comparison
 
 ## Upgrades and removal
 
-Install an updated archive with the same command. Default paths are `~/.local/bin/takt`, `~/.config/takt/sandbox`, `~/.config/systemd/user/takt.service`, two launchers under `~/.local/share/applications` and a manifest under `~/.local/state/takt`. XDG config, data and state overrides are honored. Keep them consistent across updates. Modified files require an explicit `--replace`, which saves backup copies first.
+Install an updated archive with the same command. The installer checks that the new executable can start before restarting the service. If the loader fails, the previous executable is restored. Default paths are `~/.local/bin/takt`, `~/.config/takt/sandbox`, `~/.config/systemd/user/takt.service`, two launchers under `~/.local/share/applications` and a manifest under `~/.local/state/takt`. XDG config, data and state overrides are honored. Keep them consistent across updates. Modified files require an explicit `--replace`, which saves backup copies first.
 
 ```sh
 python3 install.py --remove

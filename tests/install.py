@@ -48,6 +48,12 @@ with tempfile.TemporaryDirectory() as tmp:
     version = binary.stat().st_ino
     run(install, "--apply")
     assert version == binary.stat().st_ino
+    broken = root / "incompatible"
+    broken.write_bytes(b"not an executable")
+    previous_binary = binary.read_bytes()
+    run(install, "--apply", "--binary", broken, success=False)
+    assert binary.read_bytes() == previous_binary and settings.read_bytes() == before
+    assert run(binary, "--version").startswith("takt ")
     app.write_text("custom desktop entry")
     run(install, "--apply", success=False)
     assert app.read_text() == "custom desktop entry"
@@ -61,6 +67,20 @@ with tempfile.TemporaryDirectory() as tmp:
     app.symlink_to(settings)
     run(install, "--apply", "--replace", success=False)
     assert not binary.exists() and settings.read_bytes() == before
+    paths = dict(
+        XDG_CONFIG_HOME=str(home / "test config"),
+        XDG_STATE_HOME=str(home / "state"),
+        XDG_DATA_HOME=str(home / "data"),
+    )
+    run(install, "--apply", **paths)
+    service = home / "test config/systemd/user/takt.service"
+    assert f'ExecStart="{home}/test config/takt/sandbox"' in service.read_text()
+    assert (home / "state/takt/installation.json").is_file()
+    assert (home / "data/applications/takt.desktop").is_file()
+    run(binary, "set", "size=15", **paths)
+    run(install, "--remove", "--apply", **paths)
+    assert (home / "test config/takt/config.json").is_file()
+    assert not service.exists() and not binary.exists() and settings.read_bytes() == before
     print(
-        "Release install, locale, settings, upgrade, backup, removal and symlink protection passed."
+        "Install, locale, settings, XDG paths, rollback, backup, removal and symlink checks passed."
     )

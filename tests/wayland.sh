@@ -32,7 +32,7 @@ exec timeout -k 2 36s bwrap --unshare-all --die-with-parent --clearenv \
     "${herdr[@]}" \
     --ro-bind /usr /usr --ro-bind /etc /etc --ro-bind "$sway" /sw \
     --ro-bind "$PWD/tests/wayland" /test --ro-bind "$PWD/target/release/takt" /bin-takt \
-    --symlink usr/bin /bin --symlink usr/lib /lib --symlink usr/lib /lib64 \
+    --symlink usr/bin /bin --symlink usr/lib /lib --ro-bind-try /lib64 /lib64 \
     --dev /dev --dir /dev/dri --dev-bind "$render" /dev/dri/renderD128 \
     --proc /proc --ro-bind /sys /sys --tmpfs /run --tmpfs /tmp \
     --setenv XDG_RUNTIME_DIR /tmp/rt --setenv HOME /tmp/home --setenv PATH /sw/bin:/usr/bin \

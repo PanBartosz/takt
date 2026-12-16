@@ -30,7 +30,7 @@ if [[ -x "$HOME/.local/bin/herdr-app" && -r "$HOME/.config/herdr-app/mods/person
 fi
 exec /usr/bin/bwrap --unshare-all --die-with-parent --clearenv \
     --ro-bind /usr /usr --ro-bind /etc /etc --ro-bind-try /var/cache/fontconfig /var/cache/fontconfig \
-    --symlink usr/bin /bin --symlink usr/lib /lib --symlink usr/lib /lib64 \
+    --symlink usr/bin /bin --symlink usr/lib /lib --ro-bind-try /lib64 /lib64 \
     --dev /dev --proc /proc --tmpfs /tmp --tmpfs /run --dir /tmp/home \
     --ro-bind "$HOME/.local/bin/takt" /opt/takt \
     --bind "$runtime/takt" /tmp/rt/takt \
