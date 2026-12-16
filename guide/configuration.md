@@ -66,4 +66,6 @@ takt query --scope all | jq '.windows[] | {class, adapter, via, api, visual, api
 
 `query` returns the current overlay while it is open. Otherwise it runs a fresh scan which may seed stable labels without recording a selection. The service stores pins and local usage in `$XDG_STATE_HOME/takt/preferences/bindings.json` (normally `~/.local/state/takt/preferences/bindings.json`). `takt forget usage` and `takt forget pins` erase the corresponding data. Disable learning with `takt set adaptive=false`.
 
+If a window falls back to visual detection, check `via`. A `no-bus` result indicates a registry lookup failure, `registry-timeout` means discovery exhausted its budget, and `timeout` refers to an individual window. The top-level `registry_us` records discovery time in microseconds.
+
 [Key reference](usage.md) · [Data handling](../SECURITY.md)

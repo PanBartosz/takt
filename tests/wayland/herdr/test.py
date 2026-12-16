@@ -162,7 +162,7 @@ for panel in ["files", "changes"]:
     time.sleep(0.55)
     data = get("/bin-takt", "query")
     window = next(w for w in data["windows"] if w["class"] == "herdr-app")
-    assert window["via"] == "herdr" and window["visual"] > 0, (panel, window)
+    assert window["via"] == "herdr" and window["visual"] > 0, (panel, data["registry_us"], window)
     assert all(r["x"] > 1800 for r in window["regions"]), (panel, window)
     if panel == "files":
         # A Git mark for each untracked file must not double the hint count.

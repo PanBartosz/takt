@@ -58,3 +58,5 @@ sleep .6
 kill -STOP "$left"
 python /test/frozen.py
 kill -CONT "$left"
+
+python /test/registry.py

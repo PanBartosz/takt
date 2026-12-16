@@ -9,6 +9,27 @@ use rayon::prelude::*;
 use serde::Serialize;
 use std::time::{Duration, Instant};
 
+// A busy registry delays every window. Let discovery borrow up to 14 ms
+// from provider queries while keeping the original 60 ms deadline.
+const DISCOVERY_LIMIT: Duration = Duration::from_millis(28);
+const PROVIDER_LIMIT: Duration = Duration::from_millis(46);
+const SCAN_LIMIT: Duration = Duration::from_millis(60);
+
+fn provider_deadline(start: Instant, ready: Instant) -> Instant {
+    (ready + PROVIDER_LIMIT).min(start + SCAN_LIMIT)
+}
+
+fn discover(start: Instant) -> Result<Registry, &'static str> {
+    let end = start + DISCOVERY_LIMIT;
+    Registry::find(end).map_err(|_| {
+        if Instant::now() >= end {
+            "registry-timeout"
+        } else {
+            "no-bus"
+        }
+    })
+}
+
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, serde::Deserialize, Serialize)]
 #[serde(rename_all = "lowercase")]
 pub enum Filter {
@@ -103,7 +124,12 @@ pub fn labels(n: usize, s: &Settings) -> Vec<String> {
     }
     codes
 }
-fn gather(w: &Window, reg: Option<&Registry>, opt: &Settings, end: Instant) -> Snapshot {
+fn gather(
+    w: &Window,
+    reg: Result<&Registry, &'static str>,
+    opt: &Settings,
+    end: Instant,
+) -> Snapshot {
     if opt.filter == Filter::All
         && (opt.strategy == "vision"
             || (opt.strategy == "auto"
@@ -117,11 +143,14 @@ fn gather(w: &Window, reg: Option<&Registry>, opt: &Settings, end: Instant) -> S
             ..Default::default()
         };
     }
-    let Some(reg) = reg else {
-        return Snapshot {
-            via: "no-bus",
-            ..Default::default()
-        };
+    let reg = match reg {
+        Ok(reg) => reg,
+        Err(via) => {
+            return Snapshot {
+                via,
+                ..Default::default()
+            };
+        }
     };
     // GPUI rebuilds its accessibility snapshot at the next frame. Leave
     // time for that frame only on Herdr, without slowing other windows.
@@ -190,7 +219,12 @@ fn fallback_regions(w: &Window, ax: &Snapshot, opt: &Settings) -> Vec<Rect> {
     }
     holes
 }
-fn output(m: &Monitor, registry: Option<&Registry>, opt: &Settings, deadline: Instant) -> Report {
+fn output(
+    m: &Monitor,
+    registry: Result<&Registry, &'static str>,
+    opt: &Settings,
+    deadline: Instant,
+) -> Report {
     let mut report = Report::default();
     let mut pending = Vec::new();
     let local: Vec<_> = m
@@ -382,7 +416,7 @@ pub fn link_present(monitors: &[Monitor], rect: Rect, words: bool) -> bool {
         return false;
     };
     let start = Instant::now();
-    Registry::find(start + Duration::from_millis(14))
+    Registry::find(start + DISCOVERY_LIMIT)
         .and_then(|r| r.scan(w, start + Duration::from_millis(96), words))
         .is_ok_and(|ax| {
             ax.terminals.iter().any(|area| area.has(rect.center()))
@@ -431,18 +465,20 @@ pub fn scan(screens: &[Monitor], s: &Settings) -> Report {
         return report;
     }
     let registry = if s.strategy == "vision" && s.filter == Filter::All {
-        None
+        Err("visual-request")
     } else {
-        Registry::find(start + Duration::from_millis(14)).ok()
+        discover(start)
     };
+    let ready = Instant::now();
     let mut report = Report {
-        registry_us: start.elapsed().as_micros() as u64,
+        registry_us: ready.duration_since(start).as_micros() as u64,
         ..Default::default()
     };
-    let deadline = Instant::now() + Duration::from_millis(46);
+    let deadline = provider_deadline(start, ready);
+    let registry = registry.as_ref().map_err(|&reason| reason);
     let results: Vec<_> = screens
         .par_iter()
-        .map(|m| output(m, registry.as_ref(), s, deadline))
+        .map(|m| output(m, registry, s, deadline))
         .collect();
     for mut v in results {
         let offset = report.windows.len();
@@ -476,6 +512,15 @@ pub fn scan(screens: &[Monitor], s: &Settings) -> Report {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn slow_discovery_shares_the_original_scan_budget() {
+        let start = Instant::now();
+        let ms = |n| start + Duration::from_millis(n);
+        assert_eq!(provider_deadline(start, ms(2)), ms(48));
+        assert_eq!(provider_deadline(start, ms(14)), ms(60));
+        assert_eq!(provider_deadline(start, ms(24)), ms(60));
+        assert_eq!(provider_deadline(start, start + DISCOVERY_LIMIT), ms(60));
+    }
     #[test]
     fn codes() {
         for n in [0, 1, 7, 19, 20, 21, 32, 200, 201, 800, 1950] {

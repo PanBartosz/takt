@@ -10,11 +10,11 @@ Lokalne klikanie z klawiatury dla Hyprlanda. Rust, Wayland i AT-SPI. Nakładka i
 Pobierz [archiwum x86-64 i SHA256SUMS](https://github.com/PanBartosz/takt/releases/latest). Sprawdź [zależności](install.md#requirements), następnie uruchom w sesji Hyprlanda.
 
 ```sh
-sha256sum -c SHA256SUMS
-tar -xzf takt-v0.2.0-linux-x86_64.tar.gz
-cd takt-v0.2.0-linux-x86_64
-python3 install.py --apply --start
-~/.local/bin/takt doctor
+sha256sum -c SHA256SUMS &&
+tar -xzf takt-v0.2.0-linux-x86_64.tar.gz &&
+cd takt-v0.2.0-linux-x86_64 &&
+python3 install.py --apply --start &&
+~/.local/bin/takt doctor &&
 ~/.local/bin/takt preview
 ```
 
@@ -80,7 +80,7 @@ Wybierz **Rofi → Takt — ustawienia** lub uruchom `takt settings`. Domyślnie
 
 ## Granice działania
 
-AT-SPI nie gwarantuje listy wszystkich klikalnych punktów. Przeglądarka może całkowicie ukryć element. Pojedyncze brakujące linki między poprawnie rozpoznanymi elementami nie uruchamiają skanowania całej strony. Takt stosuje limity 14 ms na rejestr i 46 ms na odczyt okien, do 1000 wyników Collection lub 2000 odwiedzonych potomków przy przechodzeniu drzewa. Przy przeciążeniu lub bardzo długim dokumencie wynik może być niepełny. Odczyt akcji nietypowych elementów ma dodatkowy limit 128 kandydatów w ramach tego samego czasu.
+AT-SPI nie gwarantuje listy wszystkich klikalnych punktów. Przeglądarka może całkowicie ukryć element. Pojedyncze brakujące linki między poprawnie rozpoznanymi elementami nie uruchamiają skanowania całej strony. Takt przeznacza łącznie 60 ms na AT-SPI. Rejestr może zająć do 28 ms, a równoległy odczyt okien do 46 ms. Herdr ma dodatkowe 36 ms na odrysowanie widoku. Takt przetwarza do 1000 wyników Collection lub 2000 odwiedzonych potomków przy przechodzeniu drzewa. Przy przeciążeniu lub bardzo długim dokumencie wynik może być niepełny. Odczyt akcji nietypowych elementów ma dodatkowy limit 128 kandydatów w ramach tego samego czasu.
 
 Odczyt Herdr ma dodatkowe 36 ms na odświeżenie drzewa GPUI. Diagnostyka oznacza tę ścieżkę jako `herdr`. Pola `ctrl_click` przy etykietach terminala wskazują automatyczną obsługę linków.
 
@@ -102,7 +102,7 @@ takt preview --scope screen --no-bar
 takt cancel
 ```
 
-Przy otwartej nakładce `query` zwraca jej aktualny wynik. Po jej zamknięciu wykonuje osobny pomiar bez wyświetlania. Wartości `collection` i `walk` oznaczają ścieżki dostępności. `no-provider`, `no-frame`, `timeout` i `no-bus` wyjaśniają użycie obrazu. Obie kolumny `api` i `visual` mogą mieć wartości dodatnie.
+Przy otwartej nakładce `query` zwraca jej aktualny wynik. Po jej zamknięciu wykonuje osobny pomiar bez wyświetlania. Wartości `collection` i `walk` oznaczają ścieżki dostępności. `no-provider` i `no-frame` oznaczają brak dostawcy lub ramki okna. `timeout` dotyczy jednego okna, `registry-timeout` przekroczenia czasu na odczyt rejestru, a `no-bus` problemów z dostępem do niego. Obie kolumny `api` i `visual` mogą mieć wartości dodatnie.
 
 Usługa działa w prywatnej przestrzeni bubblewrap. Ma dostęp do gniazd Wayland, Hyprlanda, AT-SPI, Taktu oraz lokalnego łącznika Brave. Ma też dostęp do zapisu w jednym katalogu ustawień. Sieć, pozostałe pliki użytkownika i surowe urządzenia wejściowe są poza tą przestrzenią. Tytuły służą do dopasowania okien w pamięci. Raport pomija teksty, tytuły i adresy. Program nie zapisuje zrzutów.
 
