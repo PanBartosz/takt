@@ -158,7 +158,9 @@ def main():
             if path == BINARY and target is not None:
                 # Check the host loader and shared libraries before restarting the service.
                 try:
-                    subprocess.run([path, "--version"], check=True, stdout=subprocess.DEVNULL, timeout=5)
+                    subprocess.run(
+                        [path, "--version"], check=True, stdout=subprocess.DEVNULL, timeout=5
+                    )
                 except (OSError, subprocess.SubprocessError) as err:
                     raise SystemExit(
                         f"Cannot run {path}. Check runtime libraries or build from source. {err}"

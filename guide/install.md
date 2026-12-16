@@ -21,12 +21,12 @@ gsettings-desktop-schemas  bubblewrap  wl-clipboard  xdg-utils  ttf-dejavu
 Download the archive and checksum file from the [same release](https://github.com/PanBartosz/takt/releases/tag/v0.2.0) into one folder. The checksum detects damaged or inconsistent downloads. It is not a signature.
 
 ```sh
-sha256sum -c SHA256SUMS
-tar -xzf takt-v0.2.0-linux-x86_64.tar.gz
-cd takt-v0.2.0-linux-x86_64
-python3 install.py
-python3 install.py --apply --start
-~/.local/bin/takt doctor
+sha256sum -c SHA256SUMS &&
+tar -xzf takt-v0.2.0-linux-x86_64.tar.gz &&
+cd takt-v0.2.0-linux-x86_64 &&
+python3 install.py &&
+python3 install.py --apply --start &&
+~/.local/bin/takt doctor &&
 ~/.local/bin/takt preview --scope window
 ```
 

@@ -284,19 +284,19 @@
             ><svg aria-hidden="true" class="icon"><use href="assets/icons.svg#down" /></svg> Download
             v0.2.0</a
           >
-          <a class="secondary" href="https://github.com/PanBartosz/takt/releases/tag/v0.2.0"
-            >Checksums <svg aria-hidden="true" class="icon"><use href="assets/icons.svg#ext" /></svg
+          <a class="secondary" href="https://github.com/PanBartosz/takt/releases/download/v0.2.0/SHA256SUMS"
+            >SHA256SUMS <svg aria-hidden="true" class="icon"><use href="assets/icons.svg#ext" /></svg
           ></a>
         </div>
         <div class="instructions">
           <div class="codehead">
-            <span>After extracting the archive</span
+            <span>Inside the extracted folder</span
             ><button id="copy" aria-label="Copy install commands">
               <svg aria-hidden="true" class="icon"><use href="assets/icons.svg#copy" /></svg> Copy
             </button>
           </div>
-          <pre><code id="commands">python3 install.py --apply --start
-~/.local/bin/takt doctor
+          <pre><code id="commands">python3 install.py --apply --start &amp;&amp;
+~/.local/bin/takt doctor &amp;&amp;
 ~/.local/bin/takt preview --scope window</code></pre>
           <p>
             Preview never clicks. Press <kbd>Esc</kbd> to leave, then

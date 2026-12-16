@@ -38,11 +38,11 @@ Takt makes the choice **per window**. It first asks Linux accessibility (AT-SPI)
 Download [the archive](https://github.com/PanBartosz/takt/releases/download/v0.2.0/takt-v0.2.0-linux-x86_64.tar.gz) and [SHA256SUMS](https://github.com/PanBartosz/takt/releases/download/v0.2.0/SHA256SUMS) into the same folder. From a terminal in Hyprland, run as your desktop user.
 
 ```sh
-sha256sum -c SHA256SUMS
-tar -xzf takt-v0.2.0-linux-x86_64.tar.gz
-cd takt-v0.2.0-linux-x86_64
-python3 install.py --apply --start
-~/.local/bin/takt doctor
+sha256sum -c SHA256SUMS &&
+tar -xzf takt-v0.2.0-linux-x86_64.tar.gz &&
+cd takt-v0.2.0-linux-x86_64 &&
+python3 install.py --apply --start &&
+~/.local/bin/takt doctor &&
 ~/.local/bin/takt preview --scope window
 ```
 
