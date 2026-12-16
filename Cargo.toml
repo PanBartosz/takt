@@ -1,0 +1,31 @@
+[package]
+name = "takt"
+version = "0.2.0"
+rust-version = "1.96"
+repository = "https://github.com/PanBartosz/takt"
+homepage = "https://panbartosz.github.io/takt/"
+readme = "README.md"
+keywords = ["hyprland", "wayland", "accessibility", "keyboard", "hints"]
+categories = ["accessibility", "command-line-utilities"]
+publish = false
+edition = "2024"
+description = "Per-window, accessibility-first keyboard pointing for Hyprland"
+license = "MIT"
+
+[dependencies]
+anyhow = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+libc = "0.2"
+memmap2 = "0.9"
+rayon = "1"
+cairo-rs = { version = "0.22", default-features = false }
+wayland-client = "0.31"
+wayland-protocols-wlr = {version = "0.3",features=["client"]}
+wayland-protocols = {version = "0.32",features=["client"]}
+png = "0.18"
+wayland-protocols-misc = { version = "0.3.12", features = ["client"] }
+[profile.release]
+opt-level = 3
+debug = false
+strip = "debuginfo"

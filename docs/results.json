@@ -1,0 +1,322 @@
+[
+  {
+    "name": "Neru docs",
+    "group": "web",
+    "takt": {
+      "hits": 34,
+      "hints": 66,
+      "total": 34,
+      "duplicates": 3
+    },
+    "neru": {
+      "hits": 34,
+      "hints": 131,
+      "total": 34,
+      "duplicates": 14
+    }
+  },
+  {
+    "name": "GitHub · Neru",
+    "group": "web",
+    "takt": {
+      "hits": 101,
+      "hints": 139,
+      "total": 101,
+      "duplicates": 3
+    },
+    "neru": {
+      "hits": 101,
+      "hints": 248,
+      "total": 101,
+      "duplicates": 59
+    }
+  },
+  {
+    "name": "Wikipedia PL",
+    "group": "web",
+    "takt": {
+      "hits": 43,
+      "hints": 75,
+      "total": 44,
+      "duplicates": 1
+    },
+    "neru": {
+      "hits": 43,
+      "hints": 175,
+      "total": 44,
+      "duplicates": 10
+    }
+  },
+  {
+    "name": "MDN · CSS",
+    "group": "web",
+    "takt": {
+      "hits": 56,
+      "hints": 111,
+      "total": 56,
+      "duplicates": 0
+    },
+    "neru": {
+      "hits": 55,
+      "hints": 233,
+      "total": 56,
+      "duplicates": 21
+    }
+  },
+  {
+    "name": "Arch Linux",
+    "group": "web",
+    "takt": {
+      "hits": 71,
+      "hints": 92,
+      "total": 71,
+      "duplicates": 0
+    },
+    "neru": {
+      "hits": 71,
+      "hints": 221,
+      "total": 71,
+      "duplicates": 12
+    }
+  },
+  {
+    "name": "Books to Scrape",
+    "group": "web",
+    "takt": {
+      "hits": 67,
+      "hints": 88,
+      "total": 67,
+      "duplicates": 0
+    },
+    "neru": {
+      "hits": 67,
+      "hints": 180,
+      "total": 67,
+      "duplicates": 5
+    }
+  },
+  {
+    "name": "Python · pathlib",
+    "group": "web",
+    "takt": {
+      "hits": 51,
+      "hints": 73,
+      "total": 51,
+      "duplicates": 0
+    },
+    "neru": {
+      "hits": 50,
+      "hints": 175,
+      "total": 51,
+      "duplicates": 19
+    }
+  },
+  {
+    "name": "Hacker News",
+    "group": "web",
+    "takt": {
+      "hits": 190,
+      "hints": 211,
+      "total": 190,
+      "duplicates": 0
+    },
+    "neru": {
+      "hits": 161,
+      "hints": 316,
+      "total": 190,
+      "duplicates": 92
+    }
+  },
+  {
+    "name": "KDE · Plasma",
+    "group": "web",
+    "takt": {
+      "hits": 14,
+      "hints": 36,
+      "total": 14,
+      "duplicates": 0
+    },
+    "neru": {
+      "hits": 13,
+      "hints": 194,
+      "total": 14,
+      "duplicates": 4
+    }
+  },
+  {
+    "name": "The Rust Book",
+    "group": "web",
+    "takt": {
+      "hits": 42,
+      "hints": 69,
+      "total": 42,
+      "duplicates": 1
+    },
+    "neru": {
+      "hits": 42,
+      "hints": 159,
+      "total": 42,
+      "duplicates": 5
+    }
+  },
+  {
+    "name": "Dolphin",
+    "group": "apps",
+    "takt": {
+      "hits": 24,
+      "hints": 33,
+      "total": 24,
+      "duplicates": 1
+    },
+    "neru": {
+      "hits": 24,
+      "hints": 62,
+      "total": 24,
+      "duplicates": 23
+    }
+  },
+  {
+    "name": "GNOME Files",
+    "group": "apps",
+    "takt": {
+      "hits": 23,
+      "hints": 27,
+      "total": 23,
+      "duplicates": 0
+    },
+    "neru": {
+      "hits": 23,
+      "hints": 69,
+      "total": 23,
+      "duplicates": 37
+    }
+  },
+  {
+    "name": "Okular",
+    "group": "apps",
+    "takt": {
+      "hits": 20,
+      "hints": 40,
+      "total": 20,
+      "duplicates": 2
+    },
+    "neru": {
+      "hits": 20,
+      "hints": 111,
+      "total": 20,
+      "duplicates": 1
+    }
+  },
+  {
+    "name": "Code OSS",
+    "group": "apps",
+    "takt": {
+      "hits": 47,
+      "hints": 87,
+      "total": 47,
+      "duplicates": 6
+    },
+    "neru": {
+      "hits": 46,
+      "hints": 601,
+      "total": 47,
+      "duplicates": 5
+    }
+  },
+  {
+    "name": "Archive Manager",
+    "group": "apps",
+    "takt": {
+      "hits": 11,
+      "hints": 17,
+      "total": 11,
+      "duplicates": 0
+    },
+    "neru": {
+      "hits": 11,
+      "hints": 23,
+      "total": 11,
+      "duplicates": 1
+    }
+  },
+  {
+    "name": "Inkscape",
+    "group": "apps",
+    "takt": {
+      "hits": 196,
+      "hints": 226,
+      "total": 196,
+      "duplicates": 0
+    },
+    "neru": {
+      "hits": 85,
+      "hints": 186,
+      "total": 196,
+      "duplicates": 5
+    }
+  },
+  {
+    "name": "LibreOffice Writer",
+    "group": "apps",
+    "takt": {
+      "hits": 78,
+      "hints": 91,
+      "total": 78,
+      "duplicates": 22
+    },
+    "neru": {
+      "hits": 68,
+      "hints": 140,
+      "total": 78,
+      "duplicates": 21
+    }
+  },
+  {
+    "name": "Firefox",
+    "group": "apps",
+    "takt": {
+      "hits": 34,
+      "hints": 40,
+      "total": 35,
+      "duplicates": 1
+    },
+    "neru": {
+      "hits": 35,
+      "hints": 100,
+      "total": 35,
+      "duplicates": 26
+    }
+  },
+  {
+    "name": "GIMP",
+    "group": "apps",
+    "takt": {
+      "hits": 86,
+      "hints": 96,
+      "total": 88,
+      "duplicates": 0
+    },
+    "neru": {
+      "hits": 84,
+      "hints": 181,
+      "total": 88,
+      "duplicates": 31
+    }
+  },
+  {
+    "name": "Transmission",
+    "group": "apps",
+    "takt": {
+      "hits": 11,
+      "hints": 18,
+      "total": 11,
+      "duplicates": 0
+    },
+    "neru": {
+      "hits": 11,
+      "hints": 23,
+      "total": 11,
+      "duplicates": 4
+    }
+  }
+]

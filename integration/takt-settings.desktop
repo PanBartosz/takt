@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Takt settings
+Name[pl]=Takt — ustawienia
+Comment=Configure keyboard hints and click targets
+Comment[pl]=Wybierz sposób wykrywania, etykiety, obszar lub siatkę
+Exec=takt settings
+Icon=preferences-desktop-keyboard
+Terminal=false
+StartupNotify=false
+Categories=Settings;Accessibility;
+Keywords=takt;klawiatura;etykiety;presety;siatka;hints;neru;

@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Takt · Keyboard hints for Hyprland</title>
+    <meta
+      name="description"
+      content="Click across a Hyprland desktop by typing short labels. Takt combines Linux accessibility data with per-window visual detection. Try it in your browser."
+    />
+    <meta name="theme-color" content="#f8f8f3" />
+    <meta property="og:title" content="Takt · Click with your keyboard" />
+    <meta
+      property="og:description"
+      content="Keyboard hints for Hyprland, with per-window detection and labels that stay familiar. Try the interactive demo."
+    />
+    <meta property="og:image" content="https://panbartosz.github.io/takt/assets/preview.png" />
+    <meta property="og:url" content="https://panbartosz.github.io/takt/" />
+    <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
+    <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a href="#demo" class="skip">Skip to interactive demo</a>
+    <header>
+      <nav class="wrap" aria-label="Main">
+        <a class="brand" href="./"><img src="assets/mark.svg" alt="" width="34" height="34" />Takt</a>
+        <div class="links">
+          <a href="#how">How it works</a><a href="#compare">Benchmarks</a
+          ><a href="https://github.com/PanBartosz/takt/blob/main/guide/install.md"
+            >Docs <svg aria-hidden="true" class="icon"><use href="assets/icons.svg#ext" /></svg
+          ></a>
+        </div>
+        <a class="repobutton" href="https://github.com/PanBartosz/takt"
+          ><svg aria-hidden="true" class="icon"><use href="assets/icons.svg#github" /></svg> GitHub</a
+        >
+      </nav>
+    </header>
+    <main>
+      <section class="hero wrap" aria-labelledby="headline">
+        <div class="intro">
+          <p class="micro eyebrow"><span class="led"></span> Keyboard hints for Hyprland</p>
+          <h1 id="headline">Click with <br />your keyboard<span>.</span></h1>
+          <p class="lede">
+            Press a shortcut. Type the letters over a button, link or text field. Takt clicks it for you,
+            across apps and monitors.
+          </p>
+          <div class="ctas">
+            <a class="primary" href="#install"
+              ><svg aria-hidden="true" class="icon"><use href="assets/icons.svg#down" /></svg> Get Takt</a
+            >
+            <a class="secondary" href="https://github.com/PanBartosz/takt/blob/main/guide/usage.md"
+              >Read the guide <svg aria-hidden="true" class="icon"><use href="assets/icons.svg#arrow" /></svg
+            ></a>
+          </div>
+          <p class="meta">v0.2.0 &nbsp; / &nbsp; Linux · Wayland &nbsp; / &nbsp; MIT</p>
+        </div>
+        <figure
+          id="demo"
+          tabindex="0"
+          aria-label="Interactive keyboard hint simulator"
+          aria-describedby="instruction"
+        >
+          <div id="desktop">
+            <div class="taskbar" aria-hidden="true">
+              <div class="workspaces">
+                <img src="assets/mark.svg" alt="" /><b>1</b><span>2</span><span>3</span><span>4</span>
+              </div>
+              <div>Wed &nbsp; 16 Dec &nbsp;&nbsp; 10:42</div>
+              <div>
+                <svg aria-hidden="true" class="icon"><use href="assets/icons.svg#wifi" /></svg
+                ><svg aria-hidden="true" class="icon"><use href="assets/icons.svg#sound" /></svg
+                ><svg aria-hidden="true" class="icon"><use href="assets/icons.svg#battery" /></svg>
+              </div>
+            </div>
+            <section class="window files" aria-label="Simulated file manager">
+              <div class="toolbar">
+                <div class="lights"><i></i><i></i><i></i></div>
+                <strong id="path">Home</strong
+                ><svg aria-hidden="true" class="icon"><use href="assets/icons.svg#search" /></svg>
+              </div>
+              <div class="panes">
+                <div class="folders">
+                  <button type="button" class="target chosen" data-label="AH" aria-label="Home, A H">
+                    <svg aria-hidden="true" class="icon"><use href="assets/icons.svg#home" /></svg
+                    ><span>Home</span><span class="hint" aria-hidden="true">AH</span></button
+                  ><button type="button" class="target" data-label="AJ" aria-label="Projects, A J">
+                    <svg aria-hidden="true" class="icon"><use href="assets/icons.svg#folder" /></svg
+                    ><span>Projects</span><span class="hint" aria-hidden="true">AJ</span></button
+                  ><button type="button" class="target" data-label="AK" aria-label="Downloads, A K">
+                    <svg aria-hidden="true" class="icon"><use href="assets/icons.svg#down" /></svg
+                    ><span>Downloads</span><span class="hint" aria-hidden="true">AK</span></button
+                  ><button type="button" class="target" data-label="AL" aria-label="Documents, A L">
+                    <svg aria-hidden="true" class="icon"><use href="assets/icons.svg#file" /></svg
+                    ><span>Documents</span><span class="hint" aria-hidden="true">AL</span>
+                  </button>
+                </div>
+                <div class="filelist">
+                  <div class="filehead">
+                    Name <svg aria-hidden="true" class="icon"><use href="assets/icons.svg#list" /></svg>
+                  </div>
+                  <button type="button" class="target" data-label="DH" aria-label="Open Design, D H">
+                    <svg aria-hidden="true" class="icon"><use href="assets/icons.svg#folder" /></svg
+                    ><span>Design</span><span class="hint" aria-hidden="true">DH</span></button
+                  ><button type="button" class="target" data-label="DJ" aria-label="Open Audio, D J">
+                    <svg aria-hidden="true" class="icon"><use href="assets/icons.svg#folder" /></svg
+                    ><span>Audio</span><span class="hint" aria-hidden="true">DJ</span></button
+                  ><button type="button" class="target" data-label="DK" aria-label="Open Notes, D K">
+                    <svg aria-hidden="true" class="icon"><use href="assets/icons.svg#folder" /></svg
+                    ><span>Notes</span><span class="hint" aria-hidden="true">DK</span>
+                  </button>
+                </div>
+              </div>
+            </section>
+            <section class="window player" aria-label="Simulated music player">
+              <div class="now">
+                <img class="cover" src="assets/cover.svg" alt="" />
+                <div><strong id="track">Parallel Lines</strong><small>Field Studies</small></div>
+                <div class="wave" aria-hidden="true">
+                  <i style="--h: 8; --i: 0"></i><i style="--h: 19; --i: 1"></i><i style="--h: 12; --i: 2"></i
+                  ><i style="--h: 24; --i: 3"></i><i style="--h: 16; --i: 4"></i><i style="--h: 9; --i: 5"></i
+                  ><i style="--h: 13; --i: 6"></i>
+                </div>
+              </div>
+              <div class="progress"><div></div></div>
+              <div class="transport">
+                <small id="elapsed">1:12</small>
+                <div>
+                  <button type="button" class="target" data-label="SH" aria-label="Previous track, S H">
+                    <svg aria-hidden="true" class="icon flip"><use href="assets/icons.svg#skip" /></svg
+                    ><span class="hint" aria-hidden="true">SH</span>
+                  </button>
+                  <button type="button" class="target play" data-label="SJ" aria-label="Play or pause, S J">
+                    <svg aria-hidden="true" class="icon"><use href="assets/icons.svg#play" /></svg
+                    ><span class="hint" aria-hidden="true">SJ</span>
+                  </button>
+                  <button type="button" class="target" data-label="SK" aria-label="Next track, S K">
+                    <svg aria-hidden="true" class="icon"><use href="assets/icons.svg#skip" /></svg
+                    ><span class="hint" aria-hidden="true">SK</span>
+                  </button>
+                </div>
+                <small>3:24</small>
+              </div>
+            </section>
+            <div class="hint-status" aria-hidden="true"><i></i> TAKT<span id="count">10 targets</span></div>
+          </div>
+          <figcaption>
+            <div id="instruction">
+              <span class="micro">Live demo</span
+              ><span id="feedback" aria-live="polite">Type <kbd>S</kbd> <kbd>J</kbd> to play</span>
+            </div>
+            <button id="restart" aria-label="Reset demo" title="Reset demo">
+              <svg aria-hidden="true" class="icon"><use href="assets/icons.svg#reset" /></svg>
+            </button>
+          </figcaption>
+        </figure>
+      </section>
+      <section class="mechanism wrap" id="how">
+        <div class="section-head">
+          <div>
+            <p class="micro">01 / Detection</p>
+            <h2>One shortcut, two windows.</h2>
+          </div>
+          <p>
+            A settings panel exposes its buttons. A custom canvas next door draws its own. Takt chooses how to
+            find targets in each window independently.
+          </p>
+        </div>
+        <div class="features">
+          <article>
+            <div class="sketch tree" aria-hidden="true">
+              <span>Window</span><i></i>
+              <div><span>Text field</span><span>Button</span></div>
+            </div>
+            <h3>Start with real controls</h3>
+            <p>
+              Takt reads roles and bounds from AT-SPI, the Linux accessibility interface. A button can get one
+              label even when its caption spans four words.
+            </p>
+          </article>
+          <article>
+            <div class="sketch split" aria-hidden="true">
+              <div><b></b><i></i><i></i></div>
+              <div><span>AJ</span><span>DK</span><span>SH</span></div>
+            </div>
+            <h3>Fill gaps locally</h3>
+            <p>
+              When an app exposes too little, Takt can examine shapes and text in that window or a smaller
+              region. A recursive grid covers the last few pixels.
+            </p>
+          </article>
+          <article>
+            <div class="sketch prefix" aria-hidden="true">
+              <kbd>A</kbd><span>AH</span><span>AJ</span><span>DJ</span>
+            </div>
+            <h3>Keep familiar labels</h3>
+            <p>
+              Stable hints follow surviving controls as lists change. Pin a favorite by hand, or let frequent
+              selections earn easier codes on your own keyboard.
+            </p>
+          </article>
+        </div>
+        <p class="tip">
+          <span>Try it</span> <kbd>Space</kbd> <kbd>F</kbd> narrows the overlay to text fields.
+          <kbd>Space</kbd> <kbd>W</kbd> lets you choose a window first.
+          <a href="https://github.com/PanBartosz/takt/blob/main/guide/usage.md"
+            >All commands <svg aria-hidden="true" class="icon"><use href="assets/icons.svg#arrow" /></svg
+          ></a>
+        </p>
+      </section>
+      <section id="compare">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <p class="micro">02 / Benchmarks</p>
+              <h2>How much gets a label?</h2>
+            </div>
+            <p>
+              We compared Takt Auto with a tuned Neru segment build on the same machine. The goal was to cover
+              the intended controls with fewer distracting labels.
+            </p>
+          </div>
+          <div class="chart">
+            <div class="chart-top">
+              <div id="groups" role="group" aria-label="Benchmark dataset">
+                <button data-set="all" aria-pressed="true">All 20</button
+                ><button data-set="web" aria-pressed="false">10 sites</button
+                ><button data-set="apps" aria-pressed="false">10 apps</button>
+              </div>
+              <div class="key"><span>Takt</span><span>Neru</span></div>
+            </div>
+            <div id="metrics" aria-live="polite">
+              <noscript
+                >In 20 views, Takt hit 1,199 of 1,203 reference targets with 1,635 labels. Neru hit 1,044 with
+                3,528 labels.</noscript
+              >
+            </div>
+            <details>
+              <summary>Inspect individual results</summary>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>View</th>
+                      <th>Takt hits</th>
+                      <th>Neru hits</th>
+                      <th>Takt labels</th>
+                      <th>Neru labels</th>
+                    </tr>
+                  </thead>
+                  <tbody id="results"></tbody>
+                </table>
+              </div>
+            </details>
+          </div>
+          <div class="notes">
+            <p>
+              One Arch Linux setup at 4K and 5/3 scale. A hit means a hint center landed inside a reference
+              rectangle. The app reference partly uses AT-SPI, which favors Takt. Extra labels can be useful.
+            </p>
+            <p>
+              Neru covered more reference controls in Firefox and GIMP. This historical sample predates the
+              Brave add-on.
+              <a href="https://github.com/PanBartosz/takt/blob/main/BENCHMARK.md"
+                >Read the methodology
+                <svg aria-hidden="true" class="icon"><use href="assets/icons.svg#ext" /></svg
+              ></a>
+            </p>
+          </div>
+        </div>
+      </section>
+      <section class="wrap setup" id="install">
+        <div>
+          <p class="micro">03 / Installation</p>
+          <h2>Get Takt<span>.</span></h2>
+          <p>
+            Built for Linux on Hyprland. The prebuilt package targets x86-64 with glibc 2.39 or newer. Check
+            the dependencies before you start.
+          </p>
+          <a
+            class="primary"
+            href="https://github.com/PanBartosz/takt/releases/download/v0.2.0/takt-v0.2.0-linux-x86_64.tar.gz"
+            ><svg aria-hidden="true" class="icon"><use href="assets/icons.svg#down" /></svg> Download
+            v0.2.0</a
+          >
+          <a class="secondary" href="https://github.com/PanBartosz/takt/releases/tag/v0.2.0"
+            >Checksums <svg aria-hidden="true" class="icon"><use href="assets/icons.svg#ext" /></svg
+          ></a>
+        </div>
+        <div class="instructions">
+          <div class="codehead">
+            <span>After extracting the archive</span
+            ><button id="copy" aria-label="Copy install commands">
+              <svg aria-hidden="true" class="icon"><use href="assets/icons.svg#copy" /></svg> Copy
+            </button>
+          </div>
+          <pre><code id="commands">python3 install.py --apply --start
+~/.local/bin/takt doctor
+~/.local/bin/takt preview --scope window</code></pre>
+          <p>
+            Preview never clicks. Press <kbd>Esc</kbd> to leave, then
+            <a href="https://github.com/PanBartosz/takt/blob/main/guide/install.md#bind-a-key"
+              >bind a key <svg aria-hidden="true" class="icon"><use href="assets/icons.svg#arrow" /></svg
+            ></a>
+          </p>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <a class="brand" href="./"><img src="assets/mark.svg" alt="" width="30" height="30" />Takt</a
+        ><span>Made for Hyprland · MIT</span><a href="https://github.com/PanBartosz/takt">Source</a
+        ><a href="https://github.com/PanBartosz/takt/blob/main/guide/install.md">Build from source</a
+        ><a href="https://github.com/PanBartosz/takt/issues">Issues</a
+        ><a lang="pl" href="https://github.com/PanBartosz/takt/blob/main/guide/PL.md">Po polsku</a>
+      </div>
+    </footer>
+  </body>
+</html>

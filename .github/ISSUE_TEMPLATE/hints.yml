@@ -1,0 +1,22 @@
+name: Missed or misplaced target
+description: Help reproduce a detection or placement problem without sharing personal data.
+title: "[Hints] "
+body:
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction
+      description: Which app and public page or synthetic fixture can be used? Include expected and actual behavior.
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Takt version, Hyprland version and display scale
+    validations:
+      required: true
+  - type: textarea
+    id: modes
+    attributes:
+      label: Detection modes
+      description: Compare Auto, AT-SPI and Visual if possible. Share only relevant counts, source and role. Remove identifying data.

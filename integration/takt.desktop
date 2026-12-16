@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Takt
+Name[pl]=Klikanie z klawiatury — Takt
+Comment=Type a label to click a target on your desktop
+Comment[pl]=Wpisz litery, żeby kliknąć. Spacja otwiera dodatkowe akcje.
+Exec=takt run --launcher
+Icon=input-keyboard
+Terminal=false
+StartupNotify=false
+Categories=Utility;Accessibility;
+Keywords=hints;takt;keyboard;click;hyprland;
+Keywords[pl]=hints;takt;klawiatura;etykiety;klik;litery;ferris;

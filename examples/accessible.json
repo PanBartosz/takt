@@ -1,0 +1,10 @@
+{
+  "scope": "window",
+  "strategy": "atspi",
+  "adaptive": false,
+  "font": "monospace",
+  "size": 15,
+  "quiet": false,
+  "smooth": false,
+  "transitions": false
+}

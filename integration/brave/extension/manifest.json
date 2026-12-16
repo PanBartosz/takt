@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Takt",
+  "version": "0.2.0",
+  "minimum_chrome_version": "120",
+  "description": "Lokalne etykiety Taktu dla widocznych elementów strony.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2iNH15fWMT3JpY3cw4jbarqjh6nJ2xTzZKiHunEXau/YvaTQWCKE/ejiVbEjagiLqa4+KSELS+BsFSVci9cJPaLBX3yn7XxX3PDZFhHW2GkwjznUQjpbxDQAxLybxGlvR7xcM5V67ryZnyaTg5LhZw1Kld+FrptM9ZH+MwYFpXNCUzPEvV7Rgewn53rPHZMHCSAUj+IrinZme2zJYrLPXCf9rYHbwKa9VVR84mDMJX5ByX+r8zZPn9+qJ3xXVKxRBxcEuACR5X7VzVxvCw4+01QuTD+K32HFFlS4jzL62ghdiN4PMtebMHH+an/3dZAehbFiCsP5i3QalQPUooU/JwIDAQAB",
+  "permissions": [
+    "nativeMessaging"
+  ],
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*/*",
+        "http://*/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Połącz z Taktem"
+  }
+}

@@ -1,0 +1,17 @@
+<svg viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+<rect width="128" height="128" fill="#fa6742"/>
+<path fill="#ffe593" d="M0 65A65 65 0 0 1 65 0v65h63a63 63 0 0 1-63 63V65z"/>
+<g fill="none" stroke="#1b221e" stroke-width="2.8" transform="rotate(-28 64 64)">
+<ellipse cx="64" cy="64" rx="12" ry="53"/>
+<ellipse cx="64" cy="64" rx="16" ry="52.4"/>
+<ellipse cx="64" cy="64" rx="20" ry="51.8"/>
+<ellipse cx="64" cy="64" rx="24" ry="51.2"/>
+<ellipse cx="64" cy="64" rx="28" ry="50.6"/>
+<ellipse cx="64" cy="64" rx="32" ry="50"/>
+<ellipse cx="64" cy="64" rx="36" ry="49.4"/>
+<ellipse cx="64" cy="64" rx="40" ry="48.8"/>
+<ellipse cx="64" cy="64" rx="44" ry="48.2"/>
+<ellipse cx="64" cy="64" rx="48" ry="47.6"/>
+<ellipse cx="64" cy="64" rx="52" ry="47"/>
+<ellipse cx="64" cy="64" rx="56" ry="46.4"/>
+</g><circle cx="64" cy="64" r="7" fill="#202822"/></svg>

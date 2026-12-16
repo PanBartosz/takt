@@ -1,0 +1,6 @@
+/target
+/output
+/.ruff_cache
+__pycache__/
+*.pyc
+/integration/herdr/roles.patch

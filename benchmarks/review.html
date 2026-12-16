@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' file:;">
+<title>Takt · porównanie celów</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#e3e5e9;background:#0b0e14;font:15px/1.48 system-ui,sans-serif}
+main{width:min(1520px,100%);margin:auto;padding:20px clamp(14px,3vw,60px)}
+header,nav,footer,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid #30333b;margin-bottom:18px;padding-bottom:15px}
+h1{font-size:20px;letter-spacing:-.3px;font-weight:600;margin:0} small,footer,p{color:#a7adba}
+small{font:12px monospace}select,button{padding:9px 14px;background:#171d29;border:1px solid #313949;border-radius:4px;color:#eef;font:inherit;cursor:pointer}
+button[aria-pressed=true]{color:#11151c;background:#e6b450;border-color:#e6b450}
+button:hover,select:hover{border-color:#e6b450}nav{justify-content:space-between;margin-bottom:15px}
+#stats{font-variant-numeric:tabular-nums;margin:12px 0;color:#b9c3cf}
+b{color:#f7d28d}strong{color:#eee}a{color:#e6b450}
+#sheet{overflow:auto;background:#11151c;max-height:calc(100vh - 242px);min-height:320px;display:grid;justify-items:center}
+#pic{position:relative;width:100%;height:auto;align-self:start}img,svg{display:block;width:100%}svg{position:absolute;inset:0;height:100%}
+footer{justify-content:space-between;padding-top:14px;font-size:13px}
+p{max-width:1000px;margin:.6em 0;font-size:13px}
+@media(min-height:850px){#sheet{max-height:calc(100vh - 260px)}}
+</style>
+<main>
+<header><h1>Takt <small> &nbsp; / &nbsp; 20 widoków &nbsp; · &nbsp; 16.12.2026</small></h1>
+<div class="row"><button id="prev" aria-label="Poprzedni widok">←</button><select aria-label="Widok" id="cases"></select><button id="next" aria-label="Następny widok">→</button></div></header>
+<nav><div class="row" id="modes"><button>1 · Neru</button><button>2 · Takt</button><button>3 · Etykiety Taktu</button><button>4 · Oryginał</button></div>
+<div class="row"><button id="missing">Pominięte cele</button><button id="zoom">Powiększ</button></div></nav>
+<div id="stats" aria-live="polite"></div>
+<div id="sheet"><div id="pic"><img alt="" id="shot"><svg id="map" aria-hidden="true"></svg></div></div>
+<footer><span>← → zmieniają widok &nbsp; · &nbsp; 1–4 zmieniają warstwę</span>
+<div class="row"><a href="drawer.png">Panel QuickShell</a> · <a href="mixed.png">Dwa źródła na ekranie</a></div></footer>
+<p>Kropki oznaczają współrzędne kliknięć. Czerwone obrysy pokazują pominięte elementy zestawu kontrolnego. Trzecia warstwa to zrzut z osobnego uruchomienia Taktu w tym samym oknie. Liczba etykiet może się nieznacznie różnić.</p>
+<p>Czas to mediana siedmiu zapytań w ms. W przeglądarce mierzyłem trafienia w treści strony. W aplikacjach punktem odniesienia była głównie geometria AT-SPI. Samo pokrycie prostokąta nie potwierdza reakcji programu.</p>
+</main>
+<script>
+const data=/*DATA*/[]
+const el=id=>document.getElementById(id), cases=el('cases'), map=el('map'), shot=el('shot'), sheet=el('sheet')
+let mode=1, missed=false, zoomed=false
+const controls=Array.from(el('modes').children)
+data.forEach((v,i)=>cases.add(new Option(String(i+1).padStart(2,'0')+'  '+v.title,i)))
+function show(){
+  const v=data[cases.selectedIndex], [w,h]=v.size
+  controls.forEach((b,i)=>b.setAttribute('aria-pressed',mode===i))
+  el('missing').setAttribute('aria-pressed',missed)
+  el('zoom').setAttribute('aria-pressed',zoomed)
+  const stat=(s,a)=>s+' <strong>'+a.hits+' / '+a.total+'</strong> trafień · '+a.hints+' etykiet · '+a.ms.toFixed(1)+' ms'
+  el('stats').innerHTML=stat('Neru',v.a)+' &nbsp; &nbsp; &nbsp; '+stat('<b>Takt</b>',v.b)
+  const path=v.id+(mode===2?'.view.png':'.png')
+  if(shot.getAttribute('src')!==path)shot.src=path
+  shot.alt=v.title
+  el('pic').style.width=zoomed?w*1.35+'px':'min(100%,'+w+'px)'
+  map.setAttribute('viewBox',[0,0,w,h].join(' '))
+  let pieces=[]
+  if(mode<2)for(const [x,y,a,b] of v[mode?'takt':'neru']){
+    pieces.push('<circle cx="'+(x+Math.floor(a/2))+'" cy="'+(y+Math.floor(b/2))+'" r="4.25" fill="'+(mode?'#ffbf35':'#50d3fb')+'" stroke="#16181c" stroke-width="1.45"/>')
+  }
+  if(missed)for(const n of v[mode===0?'a':'b'].missing)for(const [x,y,a,b] of v.reference[n]){
+    pieces.push('<rect x="'+x+'" y="'+(y+v.offset)+'" width="'+a+'" height="'+b+'" fill="#ff435033" stroke="#f72538" stroke-width="2"/>')
+  }
+  map.innerHTML=pieces.join('')
+}
+function move(step){cases.selectedIndex=(cases.selectedIndex+step+data.length)%data.length;sheet.scrollTo(0,0);show()}
+cases.onchange=()=>move(0)
+el('next').onclick=()=>move(1)
+el('prev').onclick=()=>move(-1)
+controls.forEach((b,i)=>b.onclick=()=>{mode=i;show()})
+el('missing').onclick=()=>{missed=!missed;show()}
+el('zoom').onclick=()=>{zoomed=!zoomed;show()}
+window.onkeydown=e=>{
+  if(e.target.tagName==='SELECT')return
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(e.key==='ArrowLeft'?-1:1)}
+  if(/^[1234]$/.test(e.key)){mode=+e.key-1;show()}
+}
+show()
+</script>
+</html>

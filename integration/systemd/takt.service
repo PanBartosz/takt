@@ -1,0 +1,21 @@
+[Unit]
+Description=Takt keyboard hints for Hyprland
+PartOf=graphical-session.target
+ConditionEnvironment=WAYLAND_DISPLAY
+ConditionEnvironment=HYPRLAND_INSTANCE_SIGNATURE
+
+[Service]
+Type=exec
+ExecStart=%h/.config/takt/sandbox
+Restart=on-failure
+RestartSec=2
+TimeoutStopSec=3
+RuntimeDirectory=takt
+RuntimeDirectoryMode=0700
+UMask=0077
+LimitCORE=0
+MemoryHigh=400M
+MemoryMax=600M
+
+[Install]
+WantedBy=graphical-session.target
