@@ -16,7 +16,9 @@ python3 benchmarks/site.py
 python3 tests/project.py
 ```
 
-The theme test uses public fixtures on a clean machine and can use local theme/style TOML profiles when present. The site in `docs/` is static. Serve it with `python3 -m http.server 8080 --bind 127.0.0.1 --directory docs`. Test typing SJ, switching benchmark groups and a narrow viewport. Run `python3 benchmarks/site.py` after a data change and commit the regenerated chart input.
+The theme test uses public fixtures on a clean machine and can use local theme/style TOML profiles when present. The site in `docs/` is static. Serve it with `python3 -m http.server 8080 --bind 127.0.0.1 --directory docs`. Test typing SJ, switching detection modes, the gallery, all four datasets and a point-map permalink. Check keyboard navigation, reduced motion and a narrow viewport.
+
+Use the [collection guide](benchmarks/lab/README.md) for a new study. Run `python3 benchmarks/site.py` after changing the measurements and commit both generated files, `docs/results.json` and `docs/points.json`. Check the published claims, sample counts, versions and links against the replay before changing expectations in `tests/project.py`.
 
 ## Desktop tests
 

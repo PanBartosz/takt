@@ -10,16 +10,38 @@
     />
     <meta name="theme-color" content="#f8f8f3" />
     <meta property="og:title" content="Takt · Click with your keyboard" />
+    <meta property="og:type" content="website" />
     <meta
       property="og:description"
       content="Keyboard hints for Hyprland, with per-window detection and labels that stay familiar. Try the interactive demo."
     />
     <meta property="og:image" content="https://panbartosz.github.io/takt/assets/preview.png" />
     <meta property="og:url" content="https://panbartosz.github.io/takt/" />
+    <link rel="canonical" href="https://panbartosz.github.io/takt/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      property="og:image:alt"
+      content="A keyboard-driven desktop with letter labels on a file manager and media controls"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Takt",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Linux / Hyprland",
+        "softwareVersion": "0.2.0",
+        "url": "https://panbartosz.github.io/takt/",
+        "license": "https://github.com/PanBartosz/takt/blob/main/LICENSE",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      }
+    </script>
     <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
     <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="style.css" />
     <script src="app.js" defer></script>
+    <script src="metrics.js" defer></script>
+    <script src="study.js" defer></script>
   </head>
   <body>
     <a href="#demo" class="skip">Skip to interactive demo</a>
@@ -27,7 +49,7 @@
       <nav class="wrap" aria-label="Main">
         <a class="brand" href="./"><img src="assets/mark.svg" alt="" width="34" height="34" />Takt</a>
         <div class="links">
-          <a href="#how">How it works</a><a href="#compare">Benchmarks</a
+          <a href="#how">How it works</a><a href="#compare">Benchmarks</a><a href="#keys">Shortcuts</a
           ><a href="https://github.com/PanBartosz/takt/blob/main/guide/install.md"
             >Docs <svg aria-hidden="true" class="icon"><use href="assets/icons.svg#ext" /></svg
           ></a>
@@ -43,15 +65,16 @@
           <p class="micro eyebrow"><span class="led"></span> Keyboard hints for Hyprland</p>
           <h1 id="headline">Click with <br />your keyboard<span>.</span></h1>
           <p class="lede">
-            Press a shortcut. Type the letters over a button, link or text field. Takt clicks it for you,
-            across apps and monitors.
+            Type the letters beside a button, link or field to click it. Takt reads each window’s controls and
+            uses image detection where the app leaves gaps.
           </p>
           <div class="ctas">
             <a class="primary" href="#install"
               ><svg aria-hidden="true" class="icon"><use href="assets/icons.svg#down" /></svg> Get Takt</a
             >
-            <a class="secondary" href="https://github.com/PanBartosz/takt/blob/main/guide/usage.md"
-              >Read the guide <svg aria-hidden="true" class="icon"><use href="assets/icons.svg#arrow" /></svg
+            <a class="secondary" href="#how"
+              >See how it works
+              <svg aria-hidden="true" class="icon"><use href="assets/icons.svg#arrow" /></svg
             ></a>
           </div>
           <p class="meta">v0.2.0 &nbsp; / &nbsp; Linux · Wayland &nbsp; / &nbsp; MIT</p>
@@ -82,33 +105,33 @@
               </div>
               <div class="panes">
                 <div class="folders">
-                  <button type="button" class="target chosen" data-label="AH" aria-label="Home, A H">
+                  <button type="button" class="target chosen" data-label="AH" aria-label="Home AH">
                     <svg aria-hidden="true" class="icon"><use href="assets/icons.svg#home" /></svg
-                    ><span>Home</span><span class="hint" aria-hidden="true">AH</span></button
-                  ><button type="button" class="target" data-label="AJ" aria-label="Projects, A J">
+                    ><span>Home</span> <span class="hint" aria-hidden="true">AH</span></button
+                  ><button type="button" class="target" data-label="AJ" aria-label="Projects AJ">
                     <svg aria-hidden="true" class="icon"><use href="assets/icons.svg#folder" /></svg
-                    ><span>Projects</span><span class="hint" aria-hidden="true">AJ</span></button
-                  ><button type="button" class="target" data-label="AK" aria-label="Downloads, A K">
+                    ><span>Projects</span> <span class="hint" aria-hidden="true">AJ</span></button
+                  ><button type="button" class="target" data-label="AK" aria-label="Downloads AK">
                     <svg aria-hidden="true" class="icon"><use href="assets/icons.svg#down" /></svg
-                    ><span>Downloads</span><span class="hint" aria-hidden="true">AK</span></button
-                  ><button type="button" class="target" data-label="AL" aria-label="Documents, A L">
+                    ><span>Downloads</span> <span class="hint" aria-hidden="true">AK</span></button
+                  ><button type="button" class="target" data-label="AL" aria-label="Documents AL">
                     <svg aria-hidden="true" class="icon"><use href="assets/icons.svg#file" /></svg
-                    ><span>Documents</span><span class="hint" aria-hidden="true">AL</span>
+                    ><span>Documents</span> <span class="hint" aria-hidden="true">AL</span>
                   </button>
                 </div>
                 <div class="filelist">
                   <div class="filehead">
                     Name <svg aria-hidden="true" class="icon"><use href="assets/icons.svg#list" /></svg>
                   </div>
-                  <button type="button" class="target" data-label="DH" aria-label="Open Design, D H">
+                  <button type="button" class="target" data-label="DH" aria-label="Open Design DH">
                     <svg aria-hidden="true" class="icon"><use href="assets/icons.svg#folder" /></svg
-                    ><span>Design</span><span class="hint" aria-hidden="true">DH</span></button
-                  ><button type="button" class="target" data-label="DJ" aria-label="Open Audio, D J">
+                    ><span>Design</span> <span class="hint" aria-hidden="true">DH</span></button
+                  ><button type="button" class="target" data-label="DJ" aria-label="Open Audio DJ">
                     <svg aria-hidden="true" class="icon"><use href="assets/icons.svg#folder" /></svg
-                    ><span>Audio</span><span class="hint" aria-hidden="true">DJ</span></button
-                  ><button type="button" class="target" data-label="DK" aria-label="Open Notes, D K">
+                    ><span>Audio</span> <span class="hint" aria-hidden="true">DJ</span></button
+                  ><button type="button" class="target" data-label="DK" aria-label="Open Notes DK">
                     <svg aria-hidden="true" class="icon"><use href="assets/icons.svg#folder" /></svg
-                    ><span>Notes</span><span class="hint" aria-hidden="true">DK</span>
+                    ><span>Notes</span> <span class="hint" aria-hidden="true">DK</span>
                   </button>
                 </div>
               </div>
@@ -127,15 +150,15 @@
               <div class="transport">
                 <small id="elapsed">1:12</small>
                 <div>
-                  <button type="button" class="target" data-label="SH" aria-label="Previous track, S H">
+                  <button type="button" class="target" data-label="SH" aria-label="Previous track SH">
                     <svg aria-hidden="true" class="icon flip"><use href="assets/icons.svg#skip" /></svg
                     ><span class="hint" aria-hidden="true">SH</span>
                   </button>
-                  <button type="button" class="target play" data-label="SJ" aria-label="Play or pause, S J">
+                  <button type="button" class="target play" data-label="SJ" aria-label="Play or pause SJ">
                     <svg aria-hidden="true" class="icon"><use href="assets/icons.svg#play" /></svg
                     ><span class="hint" aria-hidden="true">SJ</span>
                   </button>
-                  <button type="button" class="target" data-label="SK" aria-label="Next track, S K">
+                  <button type="button" class="target" data-label="SK" aria-label="Next track SK">
                     <svg aria-hidden="true" class="icon"><use href="assets/icons.svg#skip" /></svg
                     ><span class="hint" aria-hidden="true">SK</span>
                   </button>
@@ -147,8 +170,8 @@
           </div>
           <figcaption>
             <div id="instruction">
-              <span class="micro">Live demo</span
-              ><span id="feedback" aria-live="polite">Type <kbd>S</kbd> <kbd>J</kbd> to play</span>
+              <span class="micro">Simulator</span
+              ><span id="feedback" aria-live="polite">Try <kbd>S</kbd> <kbd>J</kbd> to play</span>
             </div>
             <button id="restart" aria-label="Reset demo" title="Reset demo">
               <svg aria-hidden="true" class="icon"><use href="assets/icons.svg#reset" /></svg>
@@ -159,21 +182,60 @@
       <section class="mechanism wrap" id="how">
         <div class="section-head">
           <div>
-            <p class="micro">01 / Detection</p>
-            <h2>One shortcut, two windows.</h2>
+            <p class="micro">01 / Mixed detection</p>
+            <h2>Two windows, one set of keys.</h2>
           </div>
           <p>
-            A settings panel exposes its buttons. A custom canvas next door draws its own. Takt chooses how to
-            find targets in each window independently.
+            One app can tell Linux where its buttons are. The app next door may draw everything itself. Takt
+            Auto combines both kinds of targets in a single overlay.
           </p>
         </div>
+        <div class="mix" id="split" hidden>
+          <div class="mix-caption">
+            <p class="micro">Recorded test / Two GTK windows</p>
+            <div id="mix-tabs" class="switch" role="group" aria-label="Detection strategy">
+              <button data-mix="api" aria-pressed="false">Accessibility</button
+              ><button data-mix="pixels" aria-pressed="false">Pixels</button
+              ><button data-mix="auto" aria-pressed="true">Auto · mixed</button>
+            </div>
+          </div>
+          <div class="mix-body">
+            <div>
+              <div class="split-labels">
+                <span>Window 1 <small>AT-SPI off</small></span
+                ><span>Window 2 <small>AT-SPI on</small></span>
+              </div>
+              <svg
+                viewBox="0 0 2304 1296"
+                id="split-map"
+                role="img"
+                aria-label="Recorded targets from two windows, each with twelve buttons"
+              ></svg>
+              <div class="split-key">
+                <span>Button</span><span>Accessibility</span><span>Image detection</span>
+              </div>
+            </div>
+            <div class="mix-info" aria-live="polite">
+              <div class="micro">Buttons reached</div>
+              <strong id="mix-score"></strong>
+              <p id="mix-text"></p>
+              <p id="mix-count"></p>
+            </div>
+          </div>
+        </div>
+        <p class="case-note">
+          <strong>24 clicks, 24 correct.</strong> We sent actual label keystrokes to Takt Auto, alternating
+          between windows. Each button logged the result. The diagram shows measured target positions in two
+          copies of the same test app, one with accessibility switched off.
+          <a href="https://github.com/PanBartosz/takt/blob/main/benchmarks/lab/mixed.py">Inspect the test</a>
+        </p>
         <div class="features">
           <article>
             <div class="sketch tree" aria-hidden="true">
               <span>Window</span><i></i>
               <div><span>Text field</span><span>Button</span></div>
             </div>
-            <h3>Start with real controls</h3>
+            <h3>Read the controls</h3>
             <p>
               Takt reads roles and bounds from AT-SPI, the Linux accessibility interface. A button can get one
               label even when its caption spans four words.
@@ -184,10 +246,13 @@
               <div><b></b><i></i><i></i></div>
               <div><span>AJ</span><span>DK</span><span>SH</span></div>
             </div>
-            <h3>Fill gaps locally</h3>
+            <h3>Look inside the gaps</h3>
             <p>
-              When an app exposes too little, Takt can examine shapes and text in that window or a smaller
-              region. A recursive grid covers the last few pixels.
+              If only the toolbar is accessible, Takt can keep those buttons and inspect the canvas below. A
+              window that stops responding can fall back on its own.
+              <a href="benchmarks.html?set=apps&amp;view=apps-archiver&amp;vs=api#map"
+                >See how Auto found the Documents row in Archive Manager</a
+              >.
             </p>
           </article>
           <article>
@@ -196,87 +261,183 @@
             </div>
             <h3>Keep familiar labels</h3>
             <p>
-              Stable hints follow surviving controls as lists change. Pin a favorite by hand, or let frequent
-              selections earn easier codes on your own keyboard.
+              Takt tries to keep the same keys when a control survives a rescan. Pin your own code or let
+              frequent picks earn shorter labels.
             </p>
           </article>
         </div>
-        <p class="tip">
-          <span>Try it</span> <kbd>Space</kbd> <kbd>F</kbd> narrows the overlay to text fields.
-          <kbd>Space</kbd> <kbd>W</kbd> lets you choose a window first.
-          <a href="https://github.com/PanBartosz/takt/blob/main/guide/usage.md"
-            >All commands <svg aria-hidden="true" class="icon"><use href="assets/icons.svg#arrow" /></svg
-          ></a>
-        </p>
       </section>
-      <section id="compare">
+      <section class="study" id="compare" aria-labelledby="results-title">
         <div class="wrap">
           <div class="section-head">
             <div>
-              <p class="micro">02 / Benchmarks</p>
-              <h2>How much gets a label?</h2>
+              <p class="micro">02 / Benchmarks · 17 Dec 2026</p>
+              <h2 id="results-title">How many labels does it take?</h2>
             </div>
             <p>
-              We compared Takt Auto with a tuned Neru segment build on the same machine. The goal was to cover
-              the intended controls with fewer distracting labels.
+              We ran four tools on the same 10 sites and 10 apps. Each candidate is a possible click location.
+              We count a control once if any candidate lands inside it. A tool may filter points before
+              showing labels.
             </p>
           </div>
-          <div class="chart">
-            <div class="chart-top">
-              <div id="groups" role="group" aria-label="Benchmark dataset">
-                <button data-set="all" aria-pressed="true">All 20</button
-                ><button data-set="web" aria-pressed="false">10 sites</button
-                ><button data-set="apps" aria-pressed="false">10 apps</button>
+          <div class="study-intro">
+            <div>
+              <strong id="headline-hits">792<small> / 801</small></strong>
+              <p>reference targets reached by Takt Auto</p>
+            </div>
+            <div>
+              <strong id="headline-density">70%<small> fewer</small></strong>
+              <p id="density-note">candidates than Neru Segment, with 15 more targets reached</p>
+            </div>
+            <div>
+              <strong id="headline-time">13.1<small> ms</small></strong>
+              <p>median Takt Auto query across views, before drawing</p>
+            </div>
+          </div>
+          <div class="benchmark-body" id="chart-body" hidden>
+            <div class="selection-row">
+              <p class="micro" id="chart-scale">4K · 166.7% scale</p>
+              <div class="switch" id="groups" role="group" aria-label="Benchmark dataset">
+                <button data-set="all" aria-pressed="true">All 20</button>
+                <button data-set="web" aria-pressed="false">10 sites</button>
+                <button data-set="apps" aria-pressed="false">10 apps</button>
+                <button data-set="scale1" aria-pressed="false">Sites at 100%</button>
               </div>
-              <div class="key"><span>Takt</span><span>Neru</span></div>
             </div>
-            <div id="metrics" aria-live="polite">
-              <noscript
-                >In 20 views, Takt hit 1,199 of 1,203 reference targets with 1,635 labels. Neru hit 1,044 with
-                3,528 labels.</noscript
-              >
-            </div>
-            <details>
-              <summary>Inspect individual results</summary>
-              <div class="table-wrap">
-                <table>
-                  <thead>
-                    <tr>
-                      <th>View</th>
-                      <th>Takt hits</th>
-                      <th>Neru hits</th>
-                      <th>Takt labels</th>
-                      <th>Neru labels</th>
-                    </tr>
-                  </thead>
-                  <tbody id="results"></tbody>
-                </table>
-              </div>
-            </details>
+            <p class="readout" id="chart-status" aria-live="polite"></p>
+            <table class="scoreboard">
+              <caption class="sr">
+                Coverage and number of candidates in the selected dataset
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Tool &amp; method</th>
+                  <th scope="col">Targets reached</th>
+                  <th scope="col">Candidates</th>
+                </tr>
+              </thead>
+              <tbody id="metrics"></tbody>
+            </table>
           </div>
-          <div class="notes">
+          <div class="study-notes">
             <p>
-              One Arch Linux setup at 4K and 5/3 scale. A hit means a hint center landed inside a reference
-              rectangle. The app reference partly uses AT-SPI, which favors Takt. Extra labels can be useful.
+              <strong>Why the scale switch?</strong> On the same ten sites at 100%, Neru AXTree and Hints each
+              reached 667 of 681 targets. At 166.7%, some coordinates fell outside the window. Takt reached
+              680 at each scale.
             </p>
             <p>
-              Neru covered more reference controls in Firefox and GIMP. This historical sample predates the
-              Brave add-on.
-              <a href="https://github.com/PanBartosz/takt/blob/main/BENCHMARK.md"
-                >Read the methodology
-                <svg aria-hidden="true" class="icon"><use href="assets/icons.svg#ext" /></svg
-              ></a>
+              <strong>Where others lead.</strong> On the 120 hand-marked app controls, wl-kbptr reached 119,
+              Neru Segment 115 and Takt 112. These tests count candidate positions. Only the separate
+              two-window test verifies clicks.
             </p>
           </div>
+          <div class="study-links">
+            <a class="primary" href="benchmarks.html"
+              >Explore all nine modes
+              <svg aria-hidden="true" class="icon"><use href="assets/icons.svg#arrow" /></svg
+            ></a>
+            <a class="secondary" href="benchmarks.html?set=web&amp;view=web-neru&amp;vs=segment#map"
+              >See 63 vs 290 points on one page
+              <svg aria-hidden="true" class="icon"><use href="assets/icons.svg#arrow" /></svg
+            ></a>
+            <a class="secondary" href="https://github.com/PanBartosz/takt/blob/main/BENCHMARK.md"
+              >Read the methods <svg aria-hidden="true" class="icon"><use href="assets/icons.svg#ext" /></svg
+            ></a>
+          </div>
+          <p class="fineprint">
+            Arch Linux · Hyprland 0.57.2 · Brave without the Takt extension. Single machine, one configuration
+            per run. Results depend on the app, layout and display scale.
+          </p>
+        </div>
+      </section>
+      <section class="wrap block" id="screens" aria-labelledby="screen-title">
+        <div class="section-head">
+          <div>
+            <p class="micro">03 / Desktop capture</p>
+            <h2 id="screen-title">One file, one label.</h2>
+          </div>
+          <p>
+            Look at <strong>Browser.js</strong> in GNOME Files. Visual detection finds the icon, part of its
+            design and the filename. Auto uses the file entry the app provides.
+          </p>
+        </div>
+        <div class="selection-row gallery-controls">
+          <div class="switch" id="gallery" role="group" aria-label="GNOME Files screenshot">
+            <button data-image="before" aria-pressed="false">Original</button>
+            <button data-image="vision" aria-pressed="false">Visual only</button>
+            <button data-image="auto" aria-pressed="true">Takt Auto</button>
+          </div>
+          <span id="gallery-caption" aria-live="polite">27 candidates in the window · 1 for Browser.js</span>
+        </div>
+        <div class="photo">
+          <a id="image-link" href="assets/files-auto.png" aria-label="Open full-size desktop capture"
+            ><img
+              src="assets/files-auto.png"
+              id="capture"
+              width="2070"
+              height="558"
+              loading="lazy"
+              alt="GNOME Files with the default Takt Auto overlay. Browser.js has a single L label."
+          /></a>
+        </div>
+        <p class="legend">
+          Top of the same window, captured on Hyprland with Takt 0.2.0 and sample files. Select the image to
+          inspect it at full size.
+        </p>
+      </section>
+      <section class="block workflow" id="keys">
+        <div class="wrap tasks">
+          <div>
+            <p class="micro">04 / Keyboard guide</p>
+            <h2>One key to start.</h2>
+            <p>
+              Bind a spare key to <code>takt run</code>. Type the letters over a control to click it. For
+              another action, press Space, then a command letter, then the target label.
+            </p>
+            <a class="secondary" href="https://github.com/PanBartosz/takt/blob/main/guide/usage.md"
+              >Full key reference
+              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow" /></svg
+            ></a>
+            <p class="plain">
+              Prefer a small keyboard? Pick the hint letters, alternate hands, pin a favorite control or
+              adjust where the codes sit.
+              <a href="https://github.com/PanBartosz/takt/blob/main/guide/configuration.md">Customize Takt</a>
+            </p>
+          </div>
+          <dl class="key-list">
+            <div>
+              <dt><kbd>Space</kbd> <kbd>F</kbd></dt>
+              <dd>Find an input field <span>Jump to a chat box or search bar.</span></dd>
+            </div>
+            <div>
+              <dt><kbd>Space</kbd> <kbd>W</kbd></dt>
+              <dd>Choose a window first <span>Cut down the choices on a busy desktop.</span></dd>
+            </div>
+            <div>
+              <dt><kbd>Space</kbd> <kbd>Y</kbd></dt>
+              <dd>Copy a link or name <span>Leave the page where it is.</span></dd>
+            </div>
+            <div>
+              <dt><kbd>Space</kbd> <kbd>G</kbd></dt>
+              <dd>Zoom in with a grid <span>Pick an unlabelled spot, then press Enter.</span></dd>
+            </div>
+            <div>
+              <dt><kbd>Enter</kbd> / <kbd>Esc</kbd></dt>
+              <dd>Refresh or cancel <span>Enter rescans hints. Esc closes the overlay.</span></dd>
+            </div>
+          </dl>
         </div>
       </section>
       <section class="wrap setup" id="install">
         <div>
-          <p class="micro">03 / Installation</p>
+          <p class="micro">05 / Installation</p>
           <h2>Get Takt<span>.</span></h2>
           <p>
             Built for Linux on Hyprland. The prebuilt package targets x86-64 with glibc 2.39 or newer. Check
-            the dependencies before you start.
+            the
+            <a href="https://github.com/PanBartosz/takt/blob/main/guide/install.md#requirements"
+              >runtime dependencies</a
+            >, verify the checksum and extract the archive. Run as your desktop user.
           </p>
           <a
             class="primary"
@@ -306,12 +467,86 @@
           </p>
         </div>
       </section>
+      <section class="wrap block questions" id="faq">
+        <div>
+          <p class="micro">06 / Questions</p>
+          <h2>Will it fit my desktop?</h2>
+          <p>
+            Found a missing button? Tell us the app, scale and a public example. Keep private window titles
+            out of reports.
+          </p>
+          <a class="secondary" href="https://github.com/PanBartosz/takt/issues/new/choose"
+            >Report an issue <svg aria-hidden="true" class="icon"><use href="assets/icons.svg#ext" /></svg
+          ></a>
+        </div>
+        <div>
+          <details open>
+            <summary>What makes Auto a mixed strategy?</summary>
+            <p>
+              In one scan Takt can read the controls of a browser, detect shapes in a custom canvas and
+              combine both in one set of labels. It can also keep an accessible toolbar and inspect the
+              uncovered area below it. A single missing link may still go unnoticed.
+            </p>
+          </details>
+          <details>
+            <summary>Why use it alongside Vimium?</summary>
+            <p>
+              Vimium understands tabs, page navigation and browser history. Takt can reach the address bar, a
+              native file dialog and your chat client with the same shortcut. The default installation needs
+              no browser extension. The
+              <a href="https://github.com/PanBartosz/takt/tree/main/integration/brave"
+                >optional Brave bridge</a
+              >
+              can recheck visible page elements.
+            </p>
+          </details>
+          <details>
+            <summary>Where do Neru, Hints and wl-kbptr fit?</summary>
+            <p>
+              Neru offers several detection modes and supports more platforms. Hints tries accessibility and
+              then OpenCV for the focused window. With wl-kbptr you can feed in rectangles or let OpenCV
+              detect them. On this Hyprland setup Takt’s strengths were fractional scaling and keeping the
+              overlay readable. <a href="benchmarks.html">Compare the measurements</a>
+            </p>
+          </details>
+          <details>
+            <summary>Does it need a second display or Quickshell?</summary>
+            <p>
+              A single Hyprland output is enough. Select the active window, screen or all monitors. The
+              command line and JSON settings work on their own. Quickshell and Herdr examples are for custom
+              setups. Other compositors and X11 sessions are outside the current support matrix.
+            </p>
+          </details>
+          <details>
+            <summary>Can I disable screen capture?</summary>
+            <p>
+              Yes. Choose <code>takt set strategy=atspi</code> for accessibility-only scans. Auto may read
+              pixels, including space between adjacent regions. Processing stays local. The bundled user
+              service runs in a sandbox without network access. Local label preferences can be cleared or
+              disabled. <a href="https://github.com/PanBartosz/takt/blob/main/SECURITY.md">Data handling</a>
+            </p>
+          </details>
+          <details>
+            <summary>What if my app has missing or misplaced hints?</summary>
+            <p>
+              Try <code>takt doctor</code> and check the accessibility settings for the app. Preview Auto,
+              AT-SPI or Visual on the same window. Press Enter to rescan after content moves, or use the grid
+              to pick a point manually.
+              <a href="https://github.com/PanBartosz/takt/blob/main/guide/install.md#troubleshooting"
+                >Troubleshooting</a
+              >
+            </p>
+          </details>
+        </div>
+      </section>
     </main>
     <footer>
       <div class="wrap">
         <a class="brand" href="./"><img src="assets/mark.svg" alt="" width="30" height="30" />Takt</a
         ><span>Made for Hyprland · MIT</span><a href="https://github.com/PanBartosz/takt">Source</a
-        ><a href="https://github.com/PanBartosz/takt/blob/main/guide/install.md">Build from source</a
+        ><a href="https://github.com/PanBartosz/takt/blob/main/guide/install.md#build-from-source"
+          >Build from source</a
+        ><a href="benchmarks.html">Full results</a
         ><a href="https://github.com/PanBartosz/takt/issues">Issues</a
         ><a lang="pl" href="https://github.com/PanBartosz/takt/blob/main/guide/PL.md">Po polsku</a>
       </div>

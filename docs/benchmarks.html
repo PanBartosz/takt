@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Takt benchmarks · Linux keyboard hints on Hyprland</title>
+    <meta
+      name="description"
+      content="Compare Takt, Neru, Hints and wl-kbptr on 10 websites and 10 apps. Inspect their target maps and see how display scaling affects the results."
+    />
+    <meta name="theme-color" content="#f8f8f3" />
+    <meta property="og:type" content="article" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      property="og:image:alt"
+      content="Takt keyboard hints on a simulated file manager and music player"
+    />
+    <meta property="og:title" content="How many keyboard hints does a desktop need?" />
+    <meta
+      property="og:description"
+      content="Nine detection modes, twenty views and one Hyprland setup. Inspect each point and replay the measurements."
+    />
+    <meta property="og:image" content="https://panbartosz.github.io/takt/assets/preview.png" />
+    <meta property="og:url" content="https://panbartosz.github.io/takt/benchmarks.html" />
+    <link rel="canonical" href="https://panbartosz.github.io/takt/benchmarks.html" />
+    <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
+    <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="report.css" />
+    <script src="metrics.js" defer></script>
+    <script src="benchmarks.js" defer></script>
+  </head>
+  <body>
+    <a href="#results" class="skip">Skip to results</a>
+    <header>
+      <nav class="wrap" aria-label="Main">
+        <a class="brand" href="./"><img src="assets/mark.svg" alt="" width="34" height="34" />Takt</a>
+        <div class="links">
+          <a href="#results">Results</a><a href="#map">Point maps</a><a href="#method">Method</a
+          ><a href="./#install">Get Takt</a>
+        </div>
+        <a class="repobutton" href="https://github.com/PanBartosz/takt"
+          ><svg aria-hidden="true" class="icon"><use href="assets/icons.svg#github" /></svg> GitHub</a
+        >
+      </nav>
+    </header>
+    <main>
+      <section class="wrap report-intro">
+        <div>
+          <p class="micro eyebrow"><span class="led"></span>Hyprland study · 17 Dec 2026</p>
+          <h1>Where the hints land<span>.</span></h1>
+        </div>
+        <p class="lede">
+          Can you reach the control you want without filling the screen with letters? We measured nine
+          detection modes on the same ten sites and ten apps.
+        </p>
+      </section>
+      <section class="wrap" id="results" aria-labelledby="results-title">
+        <h2 class="sr" id="results-title">Benchmark results</h2>
+        <div class="versions">
+          <a href="https://github.com/PanBartosz/takt/releases/tag/v0.2.0">Takt 0.2.0</a>
+          <a href="https://github.com/y3owk1n/neru/releases/tag/v1.64.0">Neru 1.64.0</a>
+          <a href="https://github.com/AlfredoSequeida/hints/releases/tag/0.1.1">Hints 0.1.1</a>
+          <a href="https://github.com/moverest/wl-kbptr/releases/tag/v0.4.1">wl-kbptr 0.4.1</a>
+        </div>
+        <p id="loading" role="status">
+          The full tables are also available in the
+          <a href="https://github.com/PanBartosz/takt/blob/main/BENCHMARK.md">written report</a>.
+        </p>
+        <div id="dashboard" hidden>
+          <div class="change-set">
+            <div class="switch" id="groups" role="group" aria-label="Benchmark dataset">
+              <button data-set="all" aria-pressed="true">All 20</button
+              ><button data-set="web" aria-pressed="false">10 sites</button
+              ><button data-set="apps" aria-pressed="false">10 apps</button
+              ><button data-set="scale1" aria-pressed="false">Sites at 100%</button>
+            </div>
+            <span id="resolution" class="micro"></span>
+          </div>
+          <p class="result-note" id="result-note" aria-live="polite"></p>
+          <p class="scroll-hint">Scroll the table sideways to see every metric.</p>
+          <div
+            class="table-wrap"
+            role="region"
+            aria-label="Summary metrics, scroll horizontally for more columns"
+            tabindex="0"
+          >
+            <table>
+              <caption class="sr">
+                Results by detection mode on the selected dataset
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Tool &amp; method</th>
+                  <th scope="col">Reached</th>
+                  <th scope="col">Coverage</th>
+                  <th scope="col">View mean</th>
+                  <th scope="col">Candidates</th>
+                  <th scope="col">Duplicates</th>
+                  <th scope="col">Outside</th>
+                  <th scope="col">Query time</th>
+                </tr>
+              </thead>
+              <tbody id="summary"></tbody>
+            </table>
+          </div>
+          <p class="terms">
+            A target is reached when any candidate center lands inside it. <strong>Coverage</strong> gives
+            every target equal weight. <strong>View mean</strong> gives each site or app equal weight.
+            <strong>Duplicates</strong> count further centers inside the same target.
+            <strong>Outside</strong> counts centers beyond the window. Candidate totals include both. Query
+            time is the median of warm per-view medians, before drawing. A dash means timing was unavailable.
+          </p>
+          <a class="secondary" href="#method"
+            >How we measured <svg aria-hidden="true" class="icon"><use href="assets/icons.svg#down" /></svg
+          ></a>
+        </div>
+      </section>
+      <section id="map" class="study" aria-labelledby="map-title">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <p class="micro">01 / Inspect a view</p>
+              <h2 id="map-title">Same view, different points.</h2>
+            </div>
+            <p>
+              Each dot is the center of a reported rectangle. Boxes show the controls we checked. A single
+              link that wraps across lines can have several boxes.
+            </p>
+          </div>
+          <div id="explorer" hidden>
+            <div class="pickers">
+              <label
+                >View
+                <select id="view"></select
+              ></label>
+              <label
+                >Compare Takt Auto with
+                <select id="opponent"></select
+              ></label>
+              <a id="permalink" href="#map"
+                >Link to this view
+                <svg aria-hidden="true" class="icon"><use href="assets/icons.svg#arrow" /></svg
+              ></a>
+            </div>
+            <div class="symbols"><span>Candidate center</span><span>Reached</span><span>Missed</span></div>
+            <p class="sr" aria-live="polite" id="map-summary"></p>
+            <div class="maps">
+              <figure id="left"></figure>
+              <figure id="right"></figure>
+            </div>
+            <p class="fineprint" id="map-note"></p>
+            <details id="breakdown">
+              <summary>Compare every view in this selection</summary>
+              <div class="table-wrap" role="region" aria-label="Per-view results" tabindex="0">
+                <table>
+                  <caption class="sr">
+                    Targets reached and candidates by view for both tools
+                  </caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">View</th>
+                      <th scope="col">Takt Auto</th>
+                      <th scope="col">Candidates</th>
+                      <th scope="col" id="other-tool">Other mode</th>
+                      <th scope="col">Candidates</th>
+                    </tr>
+                  </thead>
+                  <tbody id="by-view"></tbody>
+                </table>
+              </div>
+            </details>
+          </div>
+          <p id="map-fallback">
+            Use the <a href="https://github.com/PanBartosz/takt/tree/main/benchmarks">recorded geometry</a> to
+            inspect results offline.
+          </p>
+        </div>
+      </section>
+      <section class="wrap block" id="method" aria-labelledby="method-title">
+        <div class="section-head">
+          <div>
+            <p class="micro">02 / Method</p>
+            <h2 id="method-title">What the scores tell us.</h2>
+          </div>
+          <p>
+            One machine running Arch Linux with a Ryzen AI MAX+ 395 and a nested Hyprland 0.57.2 session. We
+            used fresh settings and targeted the active window.
+          </p>
+        </div>
+        <div class="reading">
+          <article>
+            <h3>Which controls count?</h3>
+            <p>
+              On the web, we checked 681 visible links, buttons and other controls against page geometry in
+              Brave with accessibility enabled and no Takt extension. In apps, we marked twelve controls on
+              each of ten screenshots before scoring. Those 120 choices are a sample.
+            </p>
+            <p>
+              We total hits across targets. Busy sites weigh more. Select the app or site group to see the
+              difference.
+            </p>
+          </article>
+          <article>
+            <h3>What is a candidate?</h3>
+            <p>
+              Each tool reports places you might click. More places can help with hard-to-reach controls, but
+              several may cover one button. An unmatched point might still be useful, for example on the
+              browser toolbar. A tool can also filter candidates before drawing labels.
+            </p>
+            <p>
+              The maps test geometry. Only the <a href="./#how">separate two-window experiment</a> verifies
+              actual clicks.
+            </p>
+          </article>
+          <article>
+            <h3>Why try two scales?</h3>
+            <p>
+              At 166.7% scaling, some accessible controls appeared displaced in Neru AXTree and Hints. Their
+              web coverage recovered to 667 of 681 at 100% with the same logical desktop size. Both runs gave
+              Takt 680 of 681.
+            </p>
+            <p>
+              These are the coordinates each method returned on this setup. We did not correct them or test
+              the final pointer action in those tools.
+            </p>
+          </article>
+          <article>
+            <h3>How much does mixing help?</h3>
+            <p>
+              Takt Auto reached 792 controls across the 20 views. Accessibility alone reached 791. Most
+              windows already had useful accessibility data. In the split experiment we deliberately disabled
+              it in one window. Auto reached all 24 test buttons, up from 12 with accessibility alone.
+            </p>
+            <p>For maximum coverage on the sampled app controls, wl-kbptr Detect led with 119 of 120.</p>
+          </article>
+          <article>
+            <h3>Which settings did we use?</h3>
+            <p>
+              Takt Auto can combine accessibility and visual detection within a scan. We also ran each part
+              separately. We tested Neru’s default AXTree and three image-based modes. Hints tries
+              accessibility and falls back to OpenCV when a method draws a blank. wl-kbptr ran its OpenCV
+              detector.
+            </p>
+          </article>
+          <article>
+            <h3>What does query time include?</h3>
+            <p>
+              For Takt and Neru we timed five command-line queries per view after warm-up, rotating order.
+              That includes process startup, daemon communication and output. Drawing and typing are excluded.
+              We collected Hints and wl-kbptr through detector interfaces, so we omit their times.
+            </p>
+          </article>
+        </div>
+        <div class="study-links">
+          <a class="primary" href="https://github.com/PanBartosz/takt/blob/main/BENCHMARK.md"
+            >Read the full protocol
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#ext" /></svg
+          ></a>
+          <a class="secondary" href="https://github.com/PanBartosz/takt/tree/main/benchmarks/lab"
+            >Reproduce the study</a
+          >
+          <a class="secondary" href="results.json" download>Download summary JSON</a>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <a class="brand" href="./"><img src="assets/mark.svg" width="30" height="30" alt="" />Takt</a
+        ><span>Made for Hyprland · MIT</span><a href="./#how">How it works</a><a href="./#install">Get Takt</a
+        ><a href="https://github.com/PanBartosz/takt/issues">Report a problem</a
+        ><a lang="pl" href="https://github.com/PanBartosz/takt/blob/main/guide/benchmark-pl.md">Po polsku</a>
+      </div>
+    </footer>
+  </body>
+</html>

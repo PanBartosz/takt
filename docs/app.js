@@ -51,6 +51,7 @@ function folder(target) {
   path.textContent = target.querySelector("span").textContent;
 }
 function reset() {
+  clearTimeout(clearHit);
   labels("");
   seconds = 72;
   track = 0;
@@ -99,13 +100,14 @@ document.addEventListener("keydown", (event) => {
     event.metaKey ||
     event.repeat ||
     event.isComposing ||
-    event.defaultPrevented
+    event.defaultPrevented ||
+    event.target.isContentEditable
   )
     return;
   const box = demo.getBoundingClientRect();
   if (
-    box.bottom < 0 ||
-    box.top > innerHeight ||
+    box.bottom < 35 ||
+    box.top > innerHeight - 35 ||
     (event.target !== document.body && !demo.contains(event.target))
   )
     return;
@@ -139,6 +141,8 @@ document.querySelector("#copy").addEventListener("click", async (event) => {
   const button = event.currentTarget,
     original = button.innerHTML;
   const block = document.querySelector("#commands");
+  if (button.disabled) return;
+  button.disabled = true;
   try {
     await navigator.clipboard.writeText(block.textContent);
     button.textContent = "Copied";
@@ -150,79 +154,16 @@ document.querySelector("#copy").addEventListener("click", async (event) => {
     selection.addRange(range);
     button.textContent = "Selected";
   }
-  button.disabled = true;
+  button.setAttribute("aria-label", button.textContent);
   setTimeout(() => {
     button.innerHTML = original;
+    button.setAttribute("aria-label", "Copy install commands");
     button.disabled = false;
   }, 1600);
 });
-
-const format = (n) => n.toLocaleString("en-US");
-const metrics = document.querySelector("#metrics");
-const results = document.querySelector("#results");
-const groups = [...document.querySelectorAll("[data-set]")];
-function plot(rows, group) {
-  groups.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.set === group)));
-  const selected = rows.filter((r) => group === "all" || r.group === group);
-  const sum = (tool, key) => selected.reduce((a, r) => a + r[tool][key], 0);
-  const total = sum("takt", "total");
-  metrics.replaceChildren();
-  results.replaceChildren();
-  for (const [key, label, help] of [
-    ["hits", "Targets reached", "At least one hint inside a reference target."],
-    ["hints", "Labels shown", "All labels across the sampled windows."],
-    ["duplicates", "Duplicate hits", "Additional points inside a target already reached."],
-  ]) {
-    const max = key === "hits" ? total : Math.max(sum("takt", key), sum("neru", key), 1);
-    const el = document.createElement("div");
-    el.className = "metric";
-    const heading = document.createElement("h3");
-    heading.textContent = label;
-    el.append(heading);
-    for (const [tool, name] of [
-      ["takt", "Takt"],
-      ["neru", "Neru"],
-    ]) {
-      const n = sum(tool, key);
-      const text = format(n) + (key === "hits" ? " / " + format(total) : "");
-      const line = document.createElement("div");
-      line.className = "row";
-      const bar = document.createElement("span");
-      bar.className = "meter";
-      const fill = document.createElement("i");
-      fill.style.width = (n / max) * 100 + "%";
-      bar.append(fill);
-      const val = document.createElement("span");
-      val.className = "values";
-      val.textContent = text;
-      val.setAttribute("aria-label", name + " " + text);
-      line.append(bar, val);
-      el.append(line);
-    }
-    const note = document.createElement("small");
-    note.textContent = help;
-    el.append(note);
-    metrics.append(el);
+window.addEventListener("blur", () => {
+  if (prefix) {
+    labels("");
+    feedback.innerHTML = prompt;
   }
-  for (const row of selected) {
-    const tr = results.insertRow();
-    for (const v of [
-      row.name,
-      row.takt.hits + " / " + row.takt.total,
-      row.neru.hits + " / " + row.neru.total,
-      row.takt.hints,
-      row.neru.hints,
-    ]) {
-      tr.insertCell().textContent = v;
-    }
-  }
-}
-fetch("results.json")
-  .then((res) => res.json())
-  .then((rows) => {
-    plot(rows, "all");
-    groups.forEach((button) => button.addEventListener("click", () => plot(rows, button.dataset.set)));
-  })
-  .catch(() => {
-    metrics.textContent = "Results unavailable. The full dataset is in the methodology link below.";
-  });
+});

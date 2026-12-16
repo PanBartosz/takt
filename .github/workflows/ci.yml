@@ -33,13 +33,13 @@ jobs:
       - name: Check integrations and site
         run: |
           desktop-file-validate integration/*.desktop
-          for script in integration/sandbox scripts/*.sh tests/wayland.sh; do bash -n "$script"; done
+          for script in integration/sandbox scripts/*.sh tests/wayland.sh benchmarks/lab/*.sh; do bash -n "$script"; done
           node --test tests/herdr.mjs
-          node --check docs/app.js
+          for script in docs/*.js benchmarks/lab/web.cjs; do node --check "$script"; done
           node --check integration/brave/extension/content.js
           node --check integration/brave/extension/worker.js
           python3 benchmarks/site.py
-          git diff --exit-code -- docs/results.json
+          git diff --exit-code -- docs/results.json docs/points.json
           python3 tests/project.py
       - name: Package and test a fresh installation
         run: |

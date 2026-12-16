@@ -1,10 +1,10 @@
 # Takt
 
-Lokalne klikanie z klawiatury dla Hyprlanda. Rust, Wayland i AT-SPI. Nakładka i detektor działają bez Neru, serwera sieciowego i modelu językowego.
+Takt pozwala klikać z klawiatury w aplikacjach na Hyprlandzie. W domyślnym trybie Auto pyta każde okno o położenie przycisków, linków i pól przez interfejs dostępności Linuksa (AT-SPI). Tam, gdzie aplikacja nie udostępnia tych danych, może dodatkowo przeanalizować obraz. Obie metody działają lokalnie i dają jeden zestaw etykiet na pulpicie.
 
 **Wywołaj `takt run` wybranym skrótem.** W konfiguracji autora Backspace i I na Ferrisie wysyłają Insert. Wpisz litery widoczne na wybranym elemencie. Ostatnia litera wykonuje kliknięcie. W Rofi tę samą funkcję uruchamia „Klikanie z klawiatury — Takt”.
 
-[Wyniki 20 porównań z Neru](benchmark-pl.md) · [Kod detektora dostępności](../src/ax.rs) · [Analiza obrazu](../src/vision.rs) · [Integracja pulpitu](../integration/)
+[Porównanie z Neru, Hints i wl-kbptr na 10 stronach i w 10 aplikacjach](benchmark-pl.md) · [Kod detektora dostępności](../src/ax.rs) · [Analiza obrazu](../src/vision.rs) · [Integracja pulpitu](../integration/)
 
 ## Instalacja
 Pobierz [archiwum x86-64 i SHA256SUMS](https://github.com/PanBartosz/takt/releases/latest). Sprawdź [zależności](install.md#requirements), następnie uruchom w sesji Hyprlanda.
@@ -75,7 +75,7 @@ Wybierz **Rofi → Takt — ustawienia** lub uruchom `takt settings`. Domyślnie
 2. Proces usługi ustala właścicieli połączeń AT-SPI z rejestru przy użyciu PID. Ramkę dopasowuje po rozmiarze, stanie i w razie potrzeby tytule. Przy remisie pozostawia to okno do segmentacji. Każde okno dostaje osobne połączenie. Równoległe odczyty mają wspólny termin końcowy, żeby opóźnienie nie rosło liniowo z liczbą aplikacji.
 3. Najpierw wysyła zbiorcze GetMatches, następnie paczki zapytań o role i geometrię. Przy braku Collection przechodzi drzewo wszerz. Odróżnia kontrolki od etykiet tekstowych, uwzględnia SENSITIVE w GTK4 i sprawdza czynności nietypowych kontrolek przeglądarki. Używa współrzędnych względem okna z [AT-SPI Component](https://gnome.pages.gitlab.gnome.org/at-spi2-core/devel-docs/doc-org.a11y.atspi.Component.html). W [Chromium](https://chromium.googlesource.com/chromium/src/%2B/refs/heads/main/ui/accessibility/platform/ax_platform_node_auralinux.cc) na badanej konfiguracji obszar strony oraz pasek przeglądarki wymagały oddzielnych przeliczeń. Dla łamanych linków Takt sprawdza geometrię fragmentu tekstu.
 4. Brak użytecznych celów uruchamia analizę widocznej części tego okna. Można zachować semantyczny pasek narzędzi i rozpoznać sam obszar roboczy, np. canvas. Pasek QuickShell to oddzielna warstwa. Przy kilku obszarach na monitorze jeden tymczasowy bufor obejmuje ich prostokąt ograniczający. Analiza pikseli dotyczy tylko wybranych fragmentów.
-5. Inspiracją dla detektora był tryb segment w [Neru](https://github.com/y3owk1n/neru) i lokalny wariant compact. Własny kod Rust łączy maskę krawędzi SSE2 na x86-64, składowe spójne, ocenę gęstości tekstury i ramek, grupowanie znaków oraz estymację szerokości znaków w terminalach. Informację o licencji zachowano w [LICENSE-Neru](../LICENSE-Neru).
+5. Detektor obrazu korzysta z pomysłów z trybu Segment w [Neru](https://github.com/y3owk1n/neru). Kod w Ruście łączy maskę krawędzi SSE2 na x86-64, składowe spójne, ocenę gęstości tekstury i ramek, grupowanie znaków oraz estymację szerokości znaków w terminalach. Informację o licencji zachowano w [LICENSE-Neru](../LICENSE-Neru).
 6. Nakładka Wayland otrzymuje klawiaturę dopiero po aktywacji. Usługa filtruje spóźnione odpowiedzi. Przed wysłaniem zdarzeń wskaźnika sprawdza, czy klient i jego geometria w miejscu wyboru nadal pasują. Nie naciska przycisku przeciągania do czasu wyboru obu końców.
 
 ## Granice działania
