@@ -70,6 +70,8 @@ Preview cannot click. Press <kbd>Esc</kbd> to close it. [Bind a free key](guide/
 
 ## How does it compare?
 
+[<img src="docs/assets/benchmark.png" width="850" alt="The same 37 controls reached on the Neru documentation page, with 63 candidates from Takt Auto and 290 from Neru Segment. View both maps.">](https://panbartosz.github.io/takt/benchmarks.html?set=web&view=web-neru&vs=segment#map)
+
 On the [Neru documentation page](https://panbartosz.github.io/takt/benchmarks.html?set=web&view=web-neru&vs=segment#map), Takt Auto and Neru Segment both reached **all 37** reference controls. Takt returned **63** candidate points across the window. Neru Segment returned **290**. The map shows where those extra points fall, including clusters on lines of text.
 
 We tested public releases on **10 sites and 10 apps** under Hyprland at 166.7% scale. Each candidate is a potential click location. A control counts once if any candidate center falls inside it.

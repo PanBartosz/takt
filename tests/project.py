@@ -66,6 +66,8 @@ class CheckHTML(HTMLParser):
         assert self.references <= self.ids, (path, self.references - self.ids)
 
     def handle_starttag(self, tag, attrs):
+        if tag == "meta" and dict(attrs).get("property") in {"og:image", "og:url"}:
+            validate(site, dict(attrs)["content"], self.path)
         for name, value in attrs:
             if name in ("href", "src"):
                 validate(site, value, self.path)
@@ -172,6 +174,10 @@ for tool in ("neru", "hints"):
 assert views["apps-archiver"]["tools"]["api"]["misses"] == [11]
 assert maps["apps-archiver"]["names"][11] == "Documents"
 assert views["apps-archiver"]["tools"]["auto"]["misses"] == []
+example = views["web-neru"]["tools"]
+for key, count in {"auto": 63, "segment": 290}.items():
+    assert example[key]["hits"] == example[key]["total"] == 37
+    assert example[key]["hints"] == count
 
 split = chart["mixed"]
 assert split["clicks"] == split["attempts"] == 24
